@@ -22,7 +22,6 @@
   position:relative;
   min-width:0;
   min-height:290px;
-  aspect-ratio:1 / 1;
   padding:clamp(16px,1.6vw,25px);
   color:var(--text);
   background:var(--bg);
@@ -44,7 +43,6 @@
   width:100%;
   grid-template-columns:clamp(52px,5vw,66px) 1px minmax(0,1fr);
   min-height:225px;
-  aspect-ratio:auto;
   align-items:center;
   padding:clamp(24px,2.8vw,38px);
 }
@@ -61,7 +59,6 @@
 .more-info-icon svg{width:100%;height:auto;aspect-ratio:1;display:block}
 .more-info-divider {
   width:1px;
-  height:100%;
   min-height:100px;
   align-self:stretch;
   background:var(--border);
@@ -85,7 +82,7 @@
   line-height:1.53;
   font-weight:400;
   margin:0;
-  overflow-wrap:break-word;
+  overflow-wrap:anywhere;
 }
 .more-info-card--featured .more-info-title{font-size:clamp(20px,1.95vw,26px)}
 .more-info-card--featured .more-info-description{font-size:clamp(13px,1.1vw,15px);max-width:68ch;line-height:1.62}
@@ -113,12 +110,11 @@
 html[dir="rtl"] .more-info-card{direction:rtl;text-align:right}
 html[dir="rtl"] .more-info-arrow{right:auto;left:17px;transform:translate(2px,2px)}
 html[dir="rtl"] .more-info-card:is(:hover,:focus-visible) .more-info-arrow{transform:translate(0,0)}
-@media(max-width:1190px) {
+@media(max-width:1279px) {
   .more-info-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:none}
   .more-info-card,.more-info-card:nth-child(n) {
     grid-area:auto;
     min-height:220px;
-    aspect-ratio:auto;
   }
   .more-info-card--featured,.more-info-card--featured:nth-child(n) {
     grid-column:1 / -1;
@@ -132,9 +128,9 @@ html[dir="rtl"] .more-info-card:is(:hover,:focus-visible) .more-info-arrow{trans
   .more-info-card,.more-info-card:nth-child(n){
     grid-column:1;
     min-height:185px;
-    grid-template-columns:42px 1px minmax(0,1fr);
-    gap:16px;
-    padding:21px;
+    grid-template-columns:clamp(30px, 9vw, 42px) 1px minmax(0,1fr);
+    gap:clamp(10px, 3.5vw, 16px);
+    padding:clamp(14px, 4.5vw, 21px);
   }
   .more-info-card--featured,.more-info-card--featured:nth-child(n){
     grid-column:1;
