@@ -212,7 +212,18 @@
 
       document.title = content.title;
       document.getElementById('error-message').textContent = content.message;
-      document.getElementById('home-link').textContent = content.link;
+      const homeLink = document.getElementById('home-link');
+      homeLink.textContent = content.link;
+      if (document.referrer) {
+        const previous = new URL(document.referrer);
+        if (previous.origin === location.origin && /^\/(?:[a-z]{2}\/)?origin(?:-checkout)?(?:\.html)?\/?$/.test(previous.pathname)) {
+          const originPage = new URL('/origin', location.origin);
+          const locale = previous.searchParams.get('lang') || previous.pathname.split('/')[1];
+          if (/^[a-z]{2}$/.test(locale)) originPage.searchParams.set('lang', locale);
+          homeLink.href = originPage.href;
+          homeLink.textContent = lang === 'tr' ? "Origin'e Dön" : 'Return to Origin';
+        }
+      }
       document.documentElement.lang = lang;
     });
   </script>
