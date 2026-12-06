@@ -30,8 +30,11 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 <script defer src="/js/site-shell.js"></script>
 <script defer src="/js/site-design.js"></script>
+<script defer src="/js/beacon-motion.js?v=academy-research1"></script>
+<script defer src="/js/research-form.js"></script>
 </head>
-<body>
+<body class="academy-world-page">
+<div class="academy-world" aria-hidden="true"><canvas id="beacon-world" data-variant="research"></canvas></div>
 <header id="siteHeader">
 <div class="wrap nav">
 <a class="brand" href="/zh/#home">
@@ -69,7 +72,16 @@
   <div class="academy-grid" style="margin-block: 32px">
     <section><p>请提交一份作品样例，说明你的贡献，并提出一个研究问题。我们会评估研究方法、技术贡献和选题的契合度，并在审核后邀请合适的申请者加入。</p></section>
   </div>
-  <a class="btn btn-primary" href="mailto:contact@vertexishere.com?subject=Vertex%20Research">通过电子邮件申请</a>
+  <form class="research-form" id="research-form" hidden>
+    <div><label for="research-name">姓名</label><input id="research-name" name="name" required type="text" maxlength="180" autocomplete="name"></div>
+    <div><label for="research-email">电子邮件</label><input id="research-email" name="email" required type="email" maxlength="180" autocomplete="email"></div>
+    <div><label for="research-linkedin">LinkedIn 链接（可选）</label><input id="research-linkedin" name="linkedin" type="url" maxlength="240"></div>
+    <div><label for="research-github">GitHub 链接（可选）</label><input id="research-github" name="github" type="url" maxlength="240"></div>
+    <div><label for="research-about">介绍一下你自己</label><textarea id="research-about" name="about" required rows="4" maxlength="900"></textarea></div>
+    <div><label for="research-work">作品样例与研究问题</label><textarea id="research-work" name="work" required rows="4" maxlength="900"></textarea></div>
+    <button class="btn btn-primary" type="submit">通过电子邮件申请</button>
+  </form>
+  <noscript><a class="btn btn-primary" href="mailto:contact@vertexishere.com?subject=Vertex%20Research">通过电子邮件申请</a></noscript>
 </main>
 <footer>
 <div class="wrap foot-grid">

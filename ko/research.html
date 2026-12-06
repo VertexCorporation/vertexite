@@ -30,8 +30,11 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 <script defer src="/js/site-shell.js"></script>
 <script defer src="/js/site-design.js"></script>
+<script defer src="/js/beacon-motion.js?v=academy-research1"></script>
+<script defer src="/js/research-form.js"></script>
 </head>
-<body>
+<body class="academy-world-page">
+<div class="academy-world" aria-hidden="true"><canvas id="beacon-world" data-variant="research"></canvas></div>
 <header id="siteHeader">
 <div class="wrap nav">
 <a class="brand" href="/ko/#home">
@@ -69,7 +72,16 @@
   <div class="academy-grid" style="margin-block: 32px">
     <section><p>작업 결과물과 본인의 기여를 설명하고 연구 질문을 제안해 주세요. 연구 방법, 기술적 기여, 주제의 적합성을 검토한 후 참여자를 초대합니다.</p></section>
   </div>
-  <a class="btn btn-primary" href="mailto:contact@vertexishere.com?subject=Vertex%20Research">이메일로 지원하기</a>
+  <form class="research-form" id="research-form" hidden>
+    <div><label for="research-name">성명</label><input id="research-name" name="name" required type="text" maxlength="180" autocomplete="name"></div>
+    <div><label for="research-email">이메일</label><input id="research-email" name="email" required type="email" maxlength="180" autocomplete="email"></div>
+    <div><label for="research-linkedin">LinkedIn URL (선택)</label><input id="research-linkedin" name="linkedin" type="url" maxlength="240"></div>
+    <div><label for="research-github">GitHub URL (선택)</label><input id="research-github" name="github" type="url" maxlength="240"></div>
+    <div><label for="research-about">자기소개</label><textarea id="research-about" name="about" required rows="4" maxlength="900"></textarea></div>
+    <div><label for="research-work">작업 결과물 및 연구 질문</label><textarea id="research-work" name="work" required rows="4" maxlength="900"></textarea></div>
+    <button class="btn btn-primary" type="submit">이메일로 지원하기</button>
+  </form>
+  <noscript><a class="btn btn-primary" href="mailto:contact@vertexishere.com?subject=Vertex%20Research">이메일로 지원하기</a></noscript>
 </main>
 <footer>
 <div class="wrap foot-grid">

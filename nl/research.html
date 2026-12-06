@@ -30,8 +30,11 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 <script defer src="/js/site-shell.js"></script>
 <script defer src="/js/site-design.js"></script>
+<script defer src="/js/beacon-motion.js?v=academy-research1"></script>
+<script defer src="/js/research-form.js"></script>
 </head>
-<body>
+<body class="academy-world-page">
+<div class="academy-world" aria-hidden="true"><canvas id="beacon-world" data-variant="research"></canvas></div>
 <header id="siteHeader">
 <div class="wrap nav">
 <a class="brand" href="/nl/#home">
@@ -69,7 +72,16 @@
   <div class="academy-grid" style="margin-block: 32px">
     <section><p>Stuur een voorbeeld van je werk, licht je bijdrage toe en stel een onderzoeksvraag voor. We beoordelen de methode, technische bijdrage en aansluiting bij ons onderzoek. Deelname is op uitnodiging na beoordeling.</p></section>
   </div>
-  <a class="btn btn-primary" href="mailto:contact@vertexishere.com?subject=Vertex%20Research">Solliciteer per e-mail</a>
+  <form class="research-form" id="research-form" hidden>
+    <div><label for="research-name">Volledige Naam</label><input id="research-name" name="name" required type="text" maxlength="180" autocomplete="name"></div>
+    <div><label for="research-email">E-Mail</label><input id="research-email" name="email" required type="email" maxlength="180" autocomplete="email"></div>
+    <div><label for="research-linkedin">LinkedIn URL (Optioneel)</label><input id="research-linkedin" name="linkedin" type="url" maxlength="240"></div>
+    <div><label for="research-github">GitHub URL (Optioneel)</label><input id="research-github" name="github" type="url" maxlength="240"></div>
+    <div><label for="research-about">Vertel Ons Over Jezelf</label><textarea id="research-about" name="about" required rows="4" maxlength="900"></textarea></div>
+    <div><label for="research-work">Werkvoorbeeld en onderzoeksvraag</label><textarea id="research-work" name="work" required rows="4" maxlength="900"></textarea></div>
+    <button class="btn btn-primary" type="submit">Solliciteer per e-mail</button>
+  </form>
+  <noscript><a class="btn btn-primary" href="mailto:contact@vertexishere.com?subject=Vertex%20Research">Solliciteer per e-mail</a></noscript>
 </main>
 <footer>
 <div class="wrap foot-grid">

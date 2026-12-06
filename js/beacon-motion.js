@@ -8,6 +8,11 @@ function globeFrame(width,height){return {cx:width*.36,cy:height*.49,radius:Math
 if(typeof module==='object'&&module.exports){module.exports={sceneAt,unitNodes,nodeBirth,globeFrame};return;}
 const canvas=document.getElementById('beacon-world');if(!canvas)return;const ctx=canvas.getContext('2d');if(!ctx)return;
 const neutral=canvas.dataset.variant==='neutral';
+const palettes={
+ academy:{dark:['37,108,103','45,212,191'],light:['47,112,106','14,116,103']},
+ research:{dark:['127,62,77','251,113,133'],light:['131,59,76','173,48,74']},
+};
+const palette=palettes[canvas.dataset.variant];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let nodes=[],edges=[],cycle=-1;
 function regenerate(){
@@ -41,7 +46,7 @@ function resize(){const nextWidth=canvas.parentElement.clientWidth,nextHeight=ca
  width=nextWidth;height=nextHeight;const dpr=Math.min(devicePixelRatio||1,1.75);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);paint();}
 function paint(){
  const currentCycle=Math.floor(elapsed/32);if(currentCycle!==cycle){cycle=currentCycle;regenerate();}
- ctx.clearRect(0,0,width,height);const s=sceneAt(reduced.matches?18:elapsed),dark=document.documentElement.dataset.theme==='dark',ink=dark?'211,211,222':'58,56,72',violet=neutral?ink:(dark?'244,201,93':'187,151,0'),angle=elapsed*.03;
+ ctx.clearRect(0,0,width,height);const s=sceneAt(reduced.matches?18:elapsed),dark=document.documentElement.dataset.theme==='dark',colors=palette?.[dark?'dark':'light'],ink=colors?.[0]||(dark?'211,211,222':'58,56,72'),violet=colors?.[1]||(neutral?ink:(dark?'244,201,93':'187,151,0')),angle=elapsed*.03;
  if(canvas.dataset.phase!==s.phase)canvas.dataset.phase=s.phase;
  const baseProject=projector(angle),shellScale=1+.09*s.shell,outerProject=projector(angle+.075*s.shell,shellScale);
  function path(points,projection,alpha,color=ink,lineWidth=.7){ctx.beginPath();projection.trace(points);ctx.lineWidth=lineWidth;ctx.strokeStyle=`rgba(${color},${alpha})`;ctx.stroke();}

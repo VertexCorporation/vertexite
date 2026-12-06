@@ -30,8 +30,11 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 <script defer src="/js/site-shell.js"></script>
 <script defer src="/js/site-design.js"></script>
+<script defer src="/js/beacon-motion.js?v=academy-research1"></script>
+<script defer src="/js/research-form.js"></script>
 </head>
-<body>
+<body class="academy-world-page">
+<div class="academy-world" aria-hidden="true"><canvas id="beacon-world" data-variant="research"></canvas></div>
 <header id="siteHeader">
 <div class="wrap nav">
 <a class="brand" href="/tr/#home">
@@ -72,7 +75,16 @@
       <p>Bir çalışma örneği (makale, teknik rapor, kod veya deney), bu çalışmadaki katkın ve Vertex’te araştırmak istediğin bir soru. Başvuruları yöntem, teknik katkı ve araştırma odağına göre tek tek değerlendiriyoruz. Katılım değerlendirme sonucunda verilen davetle gerçekleşir.</p>
     </section>
   </div>
-  <a class="btn btn-primary" href="mailto:contact@vertexishere.com?subject=Vertex%20Research%20Ba%C5%9Fvurusu&amp;body=Ad%20soyad%3A%0A%C3%87al%C4%B1%C5%9Fma%20%C3%B6rne%C4%9Fi%20ve%20katk%C4%B1m%3A%0AAra%C5%9Ft%C4%B1rmak%20istedi%C4%9Fim%20soru%3A%0A">E-postayla başvur</a>
+  <form class="research-form" id="research-form" hidden>
+    <div><label for="research-name">Ad Soyad</label><input id="research-name" name="name" required type="text" maxlength="180" autocomplete="name"></div>
+    <div><label for="research-email">E-Posta</label><input id="research-email" name="email" required type="email" maxlength="180" autocomplete="email"></div>
+    <div><label for="research-linkedin">LinkedIn Bağlantısı (Opsiyonel)</label><input id="research-linkedin" name="linkedin" type="url" maxlength="240"></div>
+    <div><label for="research-github">GitHub Bağlantısı (Opsiyonel)</label><input id="research-github" name="github" type="url" maxlength="240"></div>
+    <div><label for="research-about">Kendinden Bahset</label><textarea id="research-about" name="about" required rows="4" maxlength="900"></textarea></div>
+    <div><label for="research-work">Çalışma örneği ve araştırma sorusu</label><textarea id="research-work" name="work" required rows="4" maxlength="900"></textarea></div>
+    <button class="btn btn-primary" type="submit">E-postayla başvur</button>
+  </form>
+  <noscript><a class="btn btn-primary" href="mailto:contact@vertexishere.com?subject=Vertex%20Research%20Ba%C5%9Fvurusu&amp;body=Ad%20soyad%3A%0A%C3%87al%C4%B1%C5%9Fma%20%C3%B6rne%C4%9Fi%20ve%20katk%C4%B1m%3A%0AAra%C5%9Ft%C4%B1rmak%20istedi%C4%9Fim%20soru%3A%0A">E-postayla başvur</a></noscript>
 </main>
 <footer>
 <div class="wrap foot-grid">
