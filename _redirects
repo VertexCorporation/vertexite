@@ -1,5 +1,7 @@
 /certificates/* /verify 200
 
+/academy /en/academy 302
+/academy/ /en/academy 302
 # Localized Origin URLs share the canonical Origin experience and social image.
 /ar/origin /origin?lang=ar 302
 /ar/origin/ /origin?lang=ar 302
