@@ -1,9 +1,11 @@
 .academy {
-  padding-block: clamp(52px, 8vw, 116px);
+  padding-block: clamp(48px, 6vw, 96px);
+  text-align: center;
 }
 
 .academy-intro {
-  max-width: 760px;
+  max-width: 820px;
+  margin-inline: auto;
 }
 
 .academy-name {
@@ -15,13 +17,18 @@
   margin: 12px 0 20px;
   font-size: clamp(36px, 6vw, 72px);
   line-height: 1.05;
-  letter-spacing: -.045em;
+  font-family: 'Anton', 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  overflow-wrap: anywhere;
 }
 
 .academy-intro > p:last-child {
   color: var(--text-muted);
   font-size: clamp(16px, 2vw, 20px);
   max-width: 56ch;
+  margin-inline: auto;
 }
 
 .academy-status {
@@ -33,6 +40,8 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 16px;
+  max-width: 820px;
+  margin-inline: auto;
 }
 
 .academy-grid section {
@@ -43,6 +52,7 @@
 
 .academy-grid h2 {
   margin: 0 0 10px;
+  font-family: 'Poppins', system-ui, sans-serif;
   font-size: 20px;
 }
 
@@ -65,6 +75,8 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
   max-width: 820px;
+  margin-inline: auto;
+  text-align: start;
   padding: clamp(16px, 4vw, 32px);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -77,6 +89,8 @@
 
 .research-form label {
   display: block;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-weight: 600;
   margin-block-end: 8px;
 }
 
