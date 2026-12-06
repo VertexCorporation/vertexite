@@ -26,14 +26,14 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=e591b2dd38b1">
 <link rel="stylesheet" href="/css/layout/site-shell.css">
 <link rel="stylesheet" href="/css/site-design.css?v=fddd540a2da8">
-<link rel="stylesheet" href="/css/pages/academy.css">
+<link rel="stylesheet" href="/css/pages/academy.css?v=globe-layer2">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 <script defer src="/js/site-shell.js"></script>
 <script defer src="/js/site-design.js"></script>
 <script defer src="/js/beacon-motion.js?v=academy-research1"></script>
+<style>.academy-world-page{isolation:isolate}.academy-world{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.academy-world canvas{position:absolute;inset:0;width:100%;height:100%}</style>
 </head>
 <body class="academy-world-page">
-<div class="academy-world" aria-hidden="true"><canvas id="beacon-world" data-variant="academy"></canvas></div>
 <header id="siteHeader">
 <div class="wrap nav">
 <a class="brand" href="/it/#home">
@@ -71,6 +71,7 @@
   </section>
   <div class="academy-grid" style="margin-block-start: 32px"><section><h2>Corsi</h2></section><section><h2>Laboratori</h2></section><section><h2>Materiali didattici</h2></section></div>
 </main>
+<div class="academy-world" aria-hidden="true"><canvas id="beacon-world" data-variant="academy"></canvas></div>
 <footer>
 <div class="wrap foot-grid">
 <div class="foot-brand">
