@@ -1,4 +1,4 @@
-// Public biographies use the existing Console-managed directory and HTML shell.
+// Handle localized entry points and public biographies from the Console-managed directory.
 // Only the routes in _routes.json invoke this worker; all other assets stay static.
 const languages = ['ar','az','de','en','es','fr','hi','id','it','ja','ko','nl','pt','ru','tr','zh'];
 const designTitles = {"tr":"Tasarım Direktörü (CDO)","en":"Chief Design Officer (CDO)","de":"Designvorstand (CDO)","es":"Director de Diseño (CDO)","fr":"Directeur du Design (CDO)","it":"Direttore del Design (CDO)","ja":"最高デザイン責任者 (CDO)","ko":"최고디자인책임자 (CDO)","pt":"Diretor de Design (CDO)","ru":"Директор по дизайну (CDO)","zh":"首席设计官 (CDO)","ar":"الرئيس التنفيذي للتصميم (CDO)","hi":"मुख्य डिजाइन अधिकारी (CDO)","id":"Direktur Desain (CDO)","nl":"Directeur Ontwerp (CDO)","az":"Dizayn Direktoru (CDO)"};
@@ -134,9 +134,33 @@ async function profileTemplate(env, origin, lang) {
   if (!response.ok || !response.headers.get('Content-Type')?.includes('text/html')) throw Error('Profile shell unavailable');
   return response.text();
 }
+function researchRedirect(request, url) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response(null, {status: 405, headers: {Allow: 'GET, HEAD'}});
+  }
+  const languageCode = value => value.trim().toLowerCase().split('-')[0];
+  const requested = languageCode(url.searchParams.get('lang') ?? '');
+  const preferred = (request.headers.get('Accept-Language') ?? '').split(',')
+    .map(range => {
+      const [tag, weight] = range.trim().split(/;\s*q\s*=\s*/i);
+      return {lang: languageCode(tag), quality: weight === undefined ? 1 : Number(weight)};
+    })
+    .filter(({lang, quality}) => languages.includes(lang) && quality > 0 && quality <= 1)
+    .sort((a, b) => b.quality - a.quality);
+  const lang = languages.includes(requested) ? requested : (preferred[0]?.lang ?? 'en');
+  url.searchParams.delete('lang');
+  return new Response(null, {status: 302, headers: {
+    Location: `${origin}/${lang}/research${url.search}`,
+    Vary: 'Accept-Language',
+    'Cache-Control': 'private, no-store',
+  }});
+}
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url), parts = url.pathname.split('/').filter(Boolean);
+    if (['/research', '/research/', '/research.html'].includes(url.pathname)) {
+      return researchRedirect(request, url);
+    }
     const sitemap = url.pathname === '/sitemap-profiles.xml';
     const lang = languages.includes(parts[0]) ? parts[0] : null;
     const alias = (lang && (parts[1] === 'mustafa' || parts[1] === 'mustafa.html' || parts[1] === 'mustafa-caki' || parts[1] === 'mustafa-caki.html' || (parts[1] === 'team' && parts[2] === 'mustafa-caki'))) || url.pathname.replace(/\/$/,'') === '/team/mustafa-caki';

@@ -57,7 +57,8 @@ test('HTTP profile routes return 200, alias redirects, real 404/503 and HEAD; no
 test('routing excludes console, checkout, legal pages and ordinary assets',()=>{
  const routes=JSON.parse(fs.readFileSync('_routes.json','utf8'));
  assert(!routes.include.includes('/*'));assert(routes.include.includes('/sitemap-profiles.xml'));
- assert(routes.include.every(p=>/profile|mustafa/.test(p)));
+ const researchEntryPoints=['/research','/research/','/research.html'];
+ assert(routes.include.every(p=>/profile|mustafa/.test(p)||researchEntryPoints.includes(p)));
  assert(fs.readFileSync('robots.txt','utf8').includes('Sitemap: https://vertexishere.com/sitemap-profiles.xml'));
 });
 test('a corrupt edge cache entry triggers a fresh directory request with time for a cold start',async t=>{

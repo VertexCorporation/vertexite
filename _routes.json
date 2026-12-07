@@ -1,6 +1,9 @@
 {
   "version": 1,
   "include": [
+    "/research",
+    "/research/",
+    "/research.html",
     "/*/profile",
     "/*/profile.html",
     "/*/mustafa",
