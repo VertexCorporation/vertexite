@@ -134,7 +134,7 @@ async function profileTemplate(env, origin, lang) {
   if (!response.ok || !response.headers.get('Content-Type')?.includes('text/html')) throw Error('Profile shell unavailable');
   return response.text();
 }
-function researchRedirect(request, url) {
+function expanseRedirect(request, url) {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return new Response(null, {status: 405, headers: {Allow: 'GET, HEAD'}});
   }
@@ -150,7 +150,7 @@ function researchRedirect(request, url) {
   const lang = languages.includes(requested) ? requested : (preferred[0]?.lang ?? 'en');
   url.searchParams.delete('lang');
   return new Response(null, {status: 302, headers: {
-    Location: `${origin}/${lang}/research${url.search}`,
+    Location: `${origin}/${lang}/expanse${url.search}`,
     Vary: 'Accept-Language',
     'Cache-Control': 'private, no-store',
   }});
@@ -158,11 +158,14 @@ function researchRedirect(request, url) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url), parts = url.pathname.split('/').filter(Boolean);
-    if (['/research', '/research/', '/research.html'].includes(url.pathname)) {
-      return researchRedirect(request, url);
+    if (/^\/(?:expanse|research)(?:\.html|\/)?$/.test(url.pathname)) {
+      return expanseRedirect(request, url);
     }
     const sitemap = url.pathname === '/sitemap-profiles.xml';
     const lang = languages.includes(parts[0]) ? parts[0] : null;
+    if (lang && /^\/[a-z]{2}\/research(?:\.html|\/)?$/.test(url.pathname)) {
+      return Response.redirect(`${origin}/${lang}/expanse${url.search}`, 301);
+    }
     const alias = (lang && (parts[1] === 'mustafa' || parts[1] === 'mustafa.html' || parts[1] === 'mustafa-caki' || parts[1] === 'mustafa-caki.html' || (parts[1] === 'team' && parts[2] === 'mustafa-caki'))) || url.pathname.replace(/\/$/,'') === '/team/mustafa-caki';
     const profile = lang && parts.length === 2 && ['profile','profile.html'].includes(parts[1]);
     if (!sitemap && !alias && !profile) return env.ASSETS.fetch(request);
