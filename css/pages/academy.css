@@ -70,6 +70,15 @@
   background: color-mix(in srgb, var(--bg) 92%, transparent);
 }
 
+.expanse .academy-intro {
+  padding-block: clamp(16px, 2vw, 32px) clamp(22px, 3vw, 44px);
+}
+
+.expanse .academy-intro > p:last-child {
+  max-width: 68ch;
+  margin-block: 0;
+}
+
 .expanse-booking {
   max-width: 1080px;
   margin: 36px auto 0;
