@@ -108,3 +108,24 @@
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+
+/* Compass resources: shared Vertex panel motion (4px / .98, 200ms). */
+.compass-resources-actions{margin-top:28px;text-align:center}
+.compass-resources-dialog{box-sizing:border-box;width:min(560px,calc(100% - 32px));max-height:calc(100% - 32px);margin:auto;padding:0;border:1px solid var(--border);border-radius:var(--radius-m,12px);background:var(--surface);color:var(--text);overflow:auto;opacity:0;transform:translateY(4px) scale(.98);transition:opacity 200ms var(--panel-ease,var(--ui-ease)),transform 200ms var(--panel-ease,var(--ui-ease));}
+.compass-resources-dialog::backdrop{background:rgba(0,0,0,.0);backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px);transition:background 200ms var(--panel-ease,var(--ui-ease)),backdrop-filter 200ms var(--panel-ease,var(--ui-ease));}
+.compass-resources-dialog.is-visible{opacity:1;transform:none}
+.compass-resources-dialog.is-visible::backdrop{background:rgba(0,0,0,.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.compass-resources-inner{padding:clamp(20px,4vw,32px);text-align:start}
+.compass-resources-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+.compass-resources-head h2{margin:0;font-family:'Poppins',system-ui,sans-serif;font-size:clamp(20px,3vw,26px)}
+.compass-resources-close{flex:none;min-width:40px;min-height:40px}
+.compass-resource-link{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-top:1px solid var(--border);color:var(--text);text-decoration:none}
+.compass-resource-link:last-child{border-bottom:1px solid var(--border)}
+.compass-resource-link:hover .compass-resource-title{text-decoration:underline;text-underline-offset:4px}
+.compass-resource-link:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.compass-resource-info{min-width:0;display:grid;gap:5px}
+.compass-resource-meta{font-size:13px;color:var(--text-muted)}
+.compass-resource-title{font-weight:700;font-size:16px;overflow-wrap:anywhere}
+.compass-resource-link svg{flex:none}
+html.compass-resources-open{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.compass-resources-dialog,.compass-resources-dialog::backdrop{transition:none!important}}

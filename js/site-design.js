@@ -4,6 +4,8 @@ function setIcon(el,name){if(!el||!paths[name])return;el.setAttribute('viewBox',
 function init(){const favicon=document.getElementById('vertex-favicon');const browserTheme=matchMedia('(prefers-color-scheme:dark)');function sync(){if(favicon)favicon.href='/assets/favicon-'+(browserTheme.matches?'dark':'light')+'.svg';}sync();if(browserTheme.addEventListener)browserTheme.addEventListener('change',sync);else if(browserTheme.addListener)browserTheme.addListener(sync);
 setIcon(document.getElementById('themeIconSun'),'sun');setIcon(document.getElementById('themeIconMoon'),'moon');setIcon(document.querySelector('#langBtn > svg'),'language');document.querySelectorAll('.chev').forEach(e=>setIcon(e,'chevron-down'));document.querySelectorAll('.team-nav.prev svg').forEach(e=>setIcon(e,'chevron-left'));document.querySelectorAll('.team-nav.next svg').forEach(e=>setIcon(e,'chevron-right'));
 
+/* Preserve old Academy navigation in cached and secondary pages. */
+document.querySelectorAll('a[href]').forEach(a=>{const href=a.getAttribute('href');if(/^\/(?:ar|az|de|en|es|fr|hi|id|it|ja|ko|nl|pt|ru|tr|zh)\/academy(?:\.html)?\/?$/.test(href)){a.setAttribute('href',href.replace('/academy','/compass'));if(a.textContent.trim()==='Academy')a.textContent='Compass';}});
 /* Localized desktop labels can exceed the minimum desktop breakpoint. */
 (function fitNavigation(){
  const header=document.getElementById('siteHeader');
