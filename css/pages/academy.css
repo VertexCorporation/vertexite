@@ -127,5 +127,7 @@
 .compass-resource-meta{font-size:13px;color:var(--text-muted)}
 .compass-resource-title{font-weight:700;font-size:16px;overflow-wrap:anywhere}
 .compass-resource-link svg{flex:none}
+/* Keep the viewport width unchanged when the resource dialog locks scrolling. */
+html:has(.compass-resources-dialog){scrollbar-gutter:stable}
 html.compass-resources-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.compass-resources-dialog,.compass-resources-dialog::backdrop{transition:none!important}}
