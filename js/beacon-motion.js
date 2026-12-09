@@ -8,6 +8,8 @@ function globeFrame(width,height){return {cx:width*.36,cy:height*.49,radius:Math
 if(typeof module==='object'&&module.exports){module.exports={sceneAt,unitNodes,nodeBirth,globeFrame};return;}
 const canvas=document.getElementById('beacon-world');if(!canvas)return;const ctx=canvas.getContext('2d');if(!ctx)return;
 const neutral=canvas.dataset.variant==='neutral';
+const globeOnly=canvas.dataset.motion==='globe';
+let globeVisible=true;
 const palettes={
  academy:{dark:['37,108,103','45,212,191'],light:['47,112,106','14,116,103']},
  research:{dark:['127,62,77','251,113,133'],light:['131,59,76','173,48,74']},
@@ -46,13 +48,14 @@ function resize(){const nextWidth=canvas.parentElement.clientWidth,nextHeight=ca
  width=nextWidth;height=nextHeight;const dpr=Math.min(devicePixelRatio||1,1.75);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);paint();}
 function paint(){
  const currentCycle=Math.floor(elapsed/32);if(currentCycle!==cycle){cycle=currentCycle;regenerate();}
- ctx.clearRect(0,0,width,height);const s=sceneAt(reduced.matches?18:elapsed),dark=document.documentElement.dataset.theme==='dark',colors=palette?.[dark?'dark':'light'],ink=colors?.[0]||(dark?'211,211,222':'58,56,72'),violet=colors?.[1]||(neutral?ink:(dark?'244,201,93':'187,151,0')),angle=elapsed*.03;
+ ctx.clearRect(0,0,width,height);const s=globeOnly?{time:0,earth:1,nodes:0,edges:0,shell:0,reset:0,phase:'world'}:sceneAt(reduced.matches?18:elapsed),dark=document.documentElement.dataset.theme==='dark',colors=palette?.[dark?'dark':'light'],ink=colors?.[0]||(dark?'211,211,222':'58,56,72'),violet=colors?.[1]||(neutral?ink:(dark?'244,201,93':'187,151,0')),angle=elapsed*.03;
  if(canvas.dataset.phase!==s.phase)canvas.dataset.phase=s.phase;
  const baseProject=projector(angle),shellScale=1+.09*s.shell,outerProject=projector(angle+.075*s.shell,shellScale);
  function path(points,projection,alpha,color=ink,lineWidth=.7){ctx.beginPath();projection.trace(points);ctx.lineWidth=lineWidth;ctx.strokeStyle=`rgba(${color},${alpha})`;ctx.stroke();}
  parallels.forEach(points=>path(points,baseProject,.2*s.earth));
  meridians.forEach(points=>path(points,baseProject,.17*s.earth));
  land.forEach(arc=>path(arc,baseProject,.64*s.earth));
+ if(globeOnly)return;
  // The same coastlines return on the outer shell, with no resampling.
  land.forEach(arc=>path(arc,outerProject,.6*s.shell*(1-s.reset),violet,.85));
  const base=nodes.map(baseProject),outer=nodes.map(outerProject);
@@ -61,8 +64,9 @@ function paint(){
  edges.forEach(([i,j])=>{const birth=Math.max(nodeBirth(i,nodes.length),nodeBirth(j,nodes.length))+1.3,growth=smooth(birth,birth+2.2,s.time)*(1-s.reset);if(growth===0)return;const a=outer[i],b=outer[j];if(a[2]<-.04||b[2]<-.04)return;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(a[0]+(b[0]-a[0])*growth,a[1]+(b[1]-a[1])*growth);ctx.lineWidth=.9;ctx.strokeStyle=`rgba(${violet},${growth*(.23+.3*Math.max(0,(a[2]+b[2])/2))})`;ctx.stroke();});
  outer.forEach((p,i)=>{if(p[2]<0)return;const strength=s.shell*(.45+.4*p[2]);ctx.beginPath();ctx.arc(p[0],p[1],i%9===0?2.8:1.6,0,Math.PI*2);ctx.fillStyle=`rgba(${violet},${strength})`;ctx.fill();});
 }
-function tick(now){frame=0;if(document.hidden||reduced.matches)return;if(previous)elapsed+=Math.max(0,Math.min(.1,(now-previous)/1000));previous=now;paint();frame=requestAnimationFrame(tick);}
-function sync(){cancelAnimationFrame(frame);frame=0;previous=0;paint();if(!document.hidden&&!reduced.matches)frame=requestAnimationFrame(tick);}
+function tick(now){frame=0;if(document.hidden||reduced.matches||!globeVisible)return;if(previous)elapsed+=Math.max(0,Math.min(.1,(now-previous)/1000));previous=now;paint();frame=requestAnimationFrame(tick);}
+function sync(){cancelAnimationFrame(frame);frame=0;previous=0;paint();if(!document.hidden&&!reduced.matches&&globeVisible)frame=requestAnimationFrame(tick);}
 reduced.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);window.addEventListener('resize',resize,{passive:true});if(window.visualViewport)window.visualViewport.addEventListener('resize',resize,{passive:true});new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});resize();sync();
+if(globeOnly&&typeof IntersectionObserver==='function'){new IntersectionObserver(entries=>{const visible=entries[0].isIntersecting;if(visible!==globeVisible){globeVisible=visible;sync();}}).observe(canvas.parentElement);}
 fetch('/assets/geo/countries-110m.json',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('globe');return r.json();}).then(topology=>{const tr=topology.transform;land=topology.arcs.map(arc=>{let x=0,y=0;return arc.map(p=>{x+=p[0];y+=p[1];const lon=(x*tr.scale[0]+tr.translate[0])*Math.PI/180,lat=(y*tr.scale[1]+tr.translate[1])*Math.PI/180;return [Math.cos(lat)*Math.cos(lon),Math.sin(lat),Math.cos(lat)*Math.sin(lon)];});});paint();}).catch(()=>{/* The graticule and full network still render if coastline data is unavailable. */});
 })();
