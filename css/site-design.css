@@ -115,8 +115,14 @@ footer .foot-col a,footer .foot-legal a{color:var(--text-muted)}footer .foot-col
 @media(max-width:520px){.store-badges .store-badge{grid-template-columns:25px minmax(0,1fr);gap:8px;padding:10px}.store-badges .store-badge>svg{width:23px;height:23px}}
 
 /* Give localized desktop navigation room to fit before using the mobile menu. */
-header .wrap.nav{max-width:max(var(--maxw),1320px);gap:clamp(8px,1vw,18px)}
-header .nav-links{gap:clamp(11px,1.15vw,19px)}
+/* Pin the top bar to the home page's type and width, even where a page restyles its body. */
+#siteHeader,#mobileMenu{font-family:'Ubuntu',system-ui,-apple-system,sans-serif}
+/* Size the bar from itself, not the viewport or the page's --maxw: viewport units shift on pages
+   that reserve a scrollbar gutter. Matches max(var(--maxw),1320px) from the home page. */
+header:has(>.wrap.nav){container-type:inline-size}
+header .wrap.nav{max-width:1320px;gap:clamp(8px,1cqi,18px)}
+@media(min-width:1800px){header .wrap.nav{max-width:clamp(1320px,70cqi,1760px)}}
+header .nav-links{gap:clamp(11px,1.15cqi,19px)}
 header .nav-links a{font-size:13px}
 header .nav-right{gap:8px;flex-shrink:0}
 header .nav-right>.nav-future-cta{font-size:12px;padding:10px 12px;white-space:nowrap}
