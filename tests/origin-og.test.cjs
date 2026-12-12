@@ -23,7 +23,7 @@ test('Origin previews use their own centered purple 1200x630 artwork',()=>{
 test('every locale Origin link resolves to the same social preview and selected language',()=>{
  const rules=fs.readFileSync('_redirects','utf8');
  for(const lang of langs){
-  assert.ok(rules.includes('/'+lang+'/origin /origin?lang='+lang+' 302'));
-  assert.ok(rules.includes('/'+lang+'/origin/ /origin?lang='+lang+' 302'));
+  assert.ok(rules.includes('/'+lang+'/origin /origin 200'));
+  assert.ok(rules.includes('/'+lang+'/origin/ /'+lang+'/origin 301'));
  }
 });
