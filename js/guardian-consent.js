@@ -20,8 +20,8 @@
   function errorMessage(error) {
     if (error.status === 404 || error.status === 410) {
       section.hidden = true;
-      setStatus('Bağlantı geçersiz veya süresi dolmuş. Yeni bağlantı için Vertex ile iletişime geçin.',
-        'This link is invalid or expired. Contact Vertex for a new link.');
+      setStatus('Bu bağlantı geçersiz. Yeni bağlantı için Vertex ile iletişime geçin.',
+        'This link is invalid. Contact Vertex for a new link.');
       return;
     }
     setStatus('İşlem şu anda tamamlanamadı. E-postadaki bağlantıdan yeniden deneyin.',
