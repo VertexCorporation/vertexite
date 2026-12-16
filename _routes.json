@@ -1,6 +1,9 @@
 {
   "version": 1,
   "include": [
+    "/join-us",
+    "/join-us/",
+    "/join-us.html",
     "/research",
     "/research/",
     "/research.html",

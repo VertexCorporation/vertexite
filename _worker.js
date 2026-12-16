@@ -134,7 +134,7 @@ async function profileTemplate(env, origin, lang) {
   if (!response.ok || !response.headers.get('Content-Type')?.includes('text/html')) throw Error('Profile shell unavailable');
   return response.text();
 }
-function expanseRedirect(request, url) {
+function localizedRedirect(request, url, page) {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return new Response(null, {status: 405, headers: {Allow: 'GET, HEAD'}});
   }
@@ -148,9 +148,10 @@ function expanseRedirect(request, url) {
     .filter(({lang, quality}) => languages.includes(lang) && quality > 0 && quality <= 1)
     .sort((a, b) => b.quality - a.quality);
   const lang = languages.includes(requested) ? requested : (preferred[0]?.lang ?? 'en');
-  url.searchParams.delete('lang');
+  if (url.searchParams.has('lang')) url.searchParams.delete('lang');
+  const slug = page === 'join-us' && lang === 'tr' ? 'aramiza-katil' : page;
   return new Response(null, {status: 302, headers: {
-    Location: `${origin}/${lang}/expanse${url.search}`,
+    Location: `${origin}/${lang}/${slug}${url.search}`,
     Vary: 'Accept-Language',
     'Cache-Control': 'private, no-store',
   }});
@@ -159,7 +160,10 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url), parts = url.pathname.split('/').filter(Boolean);
     if (/^\/(?:expanse|research)(?:\.html|\/)?$/.test(url.pathname)) {
-      return expanseRedirect(request, url);
+      return localizedRedirect(request, url, 'expanse');
+    }
+    if (/^\/join-us(?:\.html|\/)?$/.test(url.pathname)) {
+      return localizedRedirect(request, url, 'join-us');
     }
     const sitemap = url.pathname === '/sitemap-profiles.xml';
     const lang = languages.includes(parts[0]) ? parts[0] : null;
