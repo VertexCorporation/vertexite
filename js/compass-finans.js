@@ -21,8 +21,43 @@ if(N===1){
  lab(1,[['Başlangıç (TL)',1000,10000,100,100],['Yıllık getiri (%)',20,100],['Yıllık enflasyon (%)',25,100],['Yıl',5,12,1]],(p,r,e,n)=>{
  let years=Array.from({length:n+1},(_,i)=>i),b=years.map(i=>p*(1+r/100)**i),real=b.map((x,i)=>x/(1+e/100)**i)
  return big('Başlangıç fiyatlarıyla alım gücü',tl(real[n]))+graph([['Bileşik',b,'white'],['Basit',years.map(i=>p*(1+r*i/100)),'#92bdff'],['Reel bileşik',real,'#88dfbf']],n+' yıl')+'<small>Yılda bir bileşikleşme · Sabit oranlar · Ek ödeme yok</small>'})
- lab(2,['TÜFE','Net mevduat','Dolar','Gram altın','BIST 100'].map((t,i)=>[t+' çarpanı',[8,6,5,10,7][i],0,0.001,0.001]),(e,...a)=>{
- let values=[1,...a];return big('Aynı sepetin son maliyeti',tl(1000*e))+'<p>Nominal → 2020 fiyatlarıyla reel</p>'+values.map((v,i)=>bar(['Nakit','Mevduat','USD','Altın','BIST 100'][i]+' · '+tl(v*1000)+' → '+tl(v*1000/e)+' ('+fmt((v/e-1)*100)+'%)',v,Math.max(...values))).join('')+'<small>Çubuklar reel tutarı karşılaştırır. 1 katsayısı değişim olmadığı anlamına gelir.</small>'})
+ // November year-on-year percentages: CPI, real gross deposits, USD, gold, BIST 100, bulletin.
+ const history=[
+  [21.31,-7.72,10.35,8.06,9.77,37377],
+  [84.39,-38.11,-5.59,-10.42,46.71,45580],
+  [61.98,-29.19,-4.99,10.19,6.40,49509],
+  [47.09,-8.59,-18.30,12.11,-19.72,53736],
+  [31.07,7.66,-6.36,43.44,-10.71,54173],
+  [30.08,2.14,-8.43,-15.74,-19.70,58226]
+ ]
+ const names=['Nakit','Mevduat (brüt)','ABD doları','Külçe altın','BIST 100']
+ const options=(min,max)=>Array.from({length:max-min+1},(_,i)=>'<option value="'+(i+min)+'">Kasım '+(i+min)+'</option>').join('')
+ el('rates').innerHTML='<thead><tr>'+['Kasım','TÜFE',...names.slice(1)].map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+history.map((row,i)=>'<tr><th scope="row"><a style="text-decoration:underline" target="_blank" rel="noopener" href="https://veriportali.tuik.gov.tr/tr/press/'+row[5]+'">'+(2021+i)+' ↗</a></th>'+row.slice(0,5).map(v=>'<td>%'+fmt(v)+'</td>').join('')+'</tr>').join('')+'</tbody>'
+ el('in2').innerHTML='<h3>Tarihsel karşılaştırma</h3><label>Başlangıç tutarı (TL)<input type="number" id="amount" min="0.01" max="100000000" step="0.01" value="1000"></label><label>Başlangıç<select id="fromYear">'+options(2020,2025)+'</select></label><label>Bitiş<select id="toYear">'+options(2021,2026)+'</select></label>'+btn('restore','İlk döneme dön')+'<p id="basket"></p><small>TÜİK ve TCMB · Kasım 2020 – Kasım 2026</small>'
+ let result=''
+ function compare(){
+  const start=+el('fromYear').value,end=+el('toYear').value,p=el('amount').valueAsNumber
+  if(!el('amount').checkValidity()||!Number.isFinite(p)){result='';el('basket').textContent='';el('out2').textContent='0,01 ile 100.000.000 TL arasında bir tutar girin.';return}
+  const factors=history.slice(start-2020,end-2020).reduce((acc,row)=>acc.map((x,i)=>x*(1+row[i]/100)),[1,1,1,1,1])
+  const inflation=factors[0]
+  factors[0]=1/inflation
+  const largest=Math.max(1,...factors)
+  el('basket').innerHTML=big('Aynı sepetin Kasım '+end+' maliyeti',tl(p*inflation))+'<small>Dönemin toplam enflasyonu %'+fmt(100*(inflation-1))+'</small>'
+  const period='Kasım '+start+' → Kasım '+end
+  result=period+' · '+tl(p)+'\nNominal / Reel ('+start+' fiyatlarıyla) / Reel değişim'
+  el('out2').innerHTML='<h3>'+period+'</h3><p>Nominal → '+start+' fiyatlarıyla reel</p>'+factors.map((x,i)=>{
+   const line=names[i]+' · '+tl(i?p*x*inflation:p)+' → '+tl(p*x)+' ('+(x>=1?'+':'−')+'%'+fmt(Math.abs(x-1)*100)+')'
+   result+='\n'+line
+   return bar(line,x,largest)
+  }).join('')+'<small>Çubuklar alım gücünü, yüzdeler başlangıca göre reel değişimi gösterir.</small>'
+ }
+ function resetHistory(){el('amount').value=1000;el('fromYear').value=2020;el('toYear').innerHTML=options(2021,2026);el('toYear').value=2026;compare()}
+ el('fromYear').onchange=()=>{let end=+el('toYear').value,min=+el('fromYear').value+1;el('toYear').innerHTML=options(min,2026);el('toYear').value=Math.max(min,end);compare()}
+ el('toYear').onchange=el('amount').oninput=compare
+ el('restore').onclick=resetHistory
+ window.metrics=()=>result
+ resetHistory()
+
 }
 if(N===2){
  lab(3,[['Birinci varlığın payı (%)',50,100],['Birinci varlık getirisi (%)',-30,100,-100],['İkinci varlık getirisi (%)',10,100,-100]],(p,a,b)=>big('10.000 TL’nin dönem sonu değeri',tl(10000+p*a+(100-p)*b))+bar('Birinci varlık · %'+p,p,100)+bar('İkinci varlık · %'+(100-p),100-p,100)+'Toplam getiri %'+fmt((p*a+(100-p)*b)/100)+'<p>İki getiriyi de eksiye çekin. Çeşitlendirme kaybı her koşulda engeller mi?</p>')
