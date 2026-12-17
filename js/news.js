@@ -26,7 +26,7 @@ const FALLBACK_NEWS = [{ "id": "the-era-of-boring-health-apps-is-ending", "trans
 
 
 
-const NEWS_KEY = 'news:published:v2';
+const NEWS_KEY = 'news:published:v3';
 const COVER_FALLBACK = '/assets/logo.svg';
 const NEWS_LIMIT = 36;
 
@@ -89,17 +89,19 @@ async function getSignedImageUrl(filePath) {
 function sortedNews(items) {
     return [...items].sort((a,b)=>new Date(b.publishedAt||0)-new Date(a.publishedAt||0));
 }
-async function fetchRemoteNews() {
+async function fetchRemoteNews(previous) {
     const cache = window.VertexPublicCache;
-    const options = {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data:null})};
+    const options = {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data:previous?.version ? {version:previous.version} : null})};
     const response = cache ? await cache.fetchJSON(API_ENDPOINT,options,12000)
         : await fetch(API_ENDPOINT,options).then(r=>{if(!r.ok)throw Error('news URL unavailable');return r.json();});
-    const signedUrl = validURL(response && response.result && response.result.signedUrl);
+    const result=response?.result;
+    if(previous?.version && result?.unchanged===true && result.version===previous.version)return previous;
+    const signedUrl = validURL(result?.signedUrl);
     if (!signedUrl) throw new Error('invalid news download URL');
     const data = cache ? await cache.fetchJSON(signedUrl,{method:'GET',credentials:'omit'},12000)
         : await fetch(signedUrl).then(r=>{if(!r.ok)throw Error('news unavailable');return r.json();});
     if (!validArticles(data)) throw new Error('invalid news data');
-    return data;
+    return {articles:data,version:typeof result.version==='string'?result.version:null};
 }
 function makeElement(tag,className,text) {
     const node=document.createElement(tag);
@@ -248,6 +250,8 @@ function renderNews(articles,container,lang,strings) {
     container.removeAttribute('aria-busy');
 }
 let activeLoad = null;
+let renderedVersion;
+let retryAfter=0;
 async function fetchNews() {
     if(activeLoad)return activeLoad;
     const container=document.getElementById('news-container');
@@ -255,16 +259,26 @@ async function fetchNews() {
     const lang=(document.documentElement.lang||'en').toLowerCase().split('-')[0];
     const strings=I18N[lang]||I18N.en;
     const cache=window.VertexPublicCache;
-    const snapshot=cache&&cache.read(NEWS_KEY);
-    if(snapshot&&validArticles(snapshot.value))renderNews(snapshot.value,container,lang,strings);
+    const snapshot=cache?.read(NEWS_KEY);
+    const previous=validArticles(snapshot?.value?.articles)?snapshot.value:null;
+    if(previous && (!previous.version || previous.version!==renderedVersion)){
+        renderNews(previous.articles,container,lang,strings);
+        renderedVersion=previous.version;
+    }
+    if(Date.now()<retryAfter)return;
+    if(previous && snapshot.age<60000){container.removeAttribute('aria-busy');return;}
     activeLoad=(async()=>{
         try {
-            const result=cache?await cache.load(NEWS_KEY,fetchRemoteNews,validArticles,{cooldownMs:180000})
-                : {value:await fetchRemoteNews(),source:'network'};
-            if(result.source==='network'||!snapshot)renderNews(result.value,container,lang,strings);
+            const result=await fetchRemoteNews(previous);
+            cache?.save(NEWS_KEY,result);
+            if(result!==previous){
+                renderNews(result.articles,container,lang,strings);
+                renderedVersion=result.version;
+            }
         } catch(error) {
+            retryAfter=Date.now()+60000;
             console.warn('[news] retaining saved or bundled stories',error);
-            if(!snapshot||!validArticles(snapshot.value))renderNews(FALLBACK_NEWS,container,lang,strings);
+            if(!previous)renderNews(FALLBACK_NEWS,container,lang,strings);
         } finally {
             container.removeAttribute('aria-busy');
         }
@@ -274,9 +288,14 @@ async function fetchNews() {
 function bootPublicNews() {
     const section=document.getElementById('news-section');
     if(!section)return;
+    document.addEventListener('visibilitychange',()=>{
+        if(document.visibilityState!=='visible')return;
+        const bounds=section.getBoundingClientRect();
+        if(bounds.top<window.innerHeight+750 && bounds.bottom>-750)fetchNews();
+    });
     if('IntersectionObserver' in window){
         const observer=new IntersectionObserver(entries=>{
-            if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();fetchNews();}
+            if(entries.some(entry=>entry.isIntersecting))fetchNews();
         },{rootMargin:'750px'});
         observer.observe(section);
     } else fetchNews();
