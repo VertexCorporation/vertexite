@@ -31,7 +31,7 @@ const COVER_FALLBACK = '/assets/logo.svg';
 const NEWS_LIMIT = 36;
 
 function validArticles(value) {
-    return Array.isArray(value) && value.length > 0 && value.length <= 1000 &&
+    return Array.isArray(value) && value.length <= 1000 &&
         value.every(item => item && typeof item === 'object' && typeof item.id === 'string' &&
             item.translations && typeof item.translations === 'object');
 }
