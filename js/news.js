@@ -26,7 +26,7 @@ const FALLBACK_NEWS = [{ "id": "the-era-of-boring-health-apps-is-ending", "trans
 
 
 
-const NEWS_KEY = 'news:published';
+const NEWS_KEY = 'news:published:v2';
 const COVER_FALLBACK = '/assets/logo.svg';
 const NEWS_LIMIT = 36;
 
@@ -86,14 +86,8 @@ async function getSignedImageUrl(filePath) {
     coverPromises.set(filePath,promise);
     return promise;
 }
-function visibleNews(items) {
-    return items.filter(article => {
-        const id = String(article.id || '').toLowerCase(), slug = String(article.slug || '').toLowerCase();
-        const tags = Array.isArray(article.tags)?article.tags.map(t=>String(t).toLowerCase()):[];
-        const titles = Object.values(article.translations||{}).map(t=>String((t&&t.title)||'').toLowerCase());
-        return !id.includes('solar') && !slug.includes('solar') &&
-            !tags.includes('solar') && !titles.some(title=>title.includes('solar'));
-    }).sort((a,b)=>new Date(b.publishedAt||0)-new Date(a.publishedAt||0));
+function sortedNews(items) {
+    return [...items].sort((a,b)=>new Date(b.publishedAt||0)-new Date(a.publishedAt||0));
 }
 async function fetchRemoteNews() {
     const cache = window.VertexPublicCache;
@@ -105,7 +99,7 @@ async function fetchRemoteNews() {
     const data = cache ? await cache.fetchJSON(signedUrl,{method:'GET',credentials:'omit'},12000)
         : await fetch(signedUrl).then(r=>{if(!r.ok)throw Error('news unavailable');return r.json();});
     if (!validArticles(data)) throw new Error('invalid news data');
-    return visibleNews(data);
+    return data;
 }
 function makeElement(tag,className,text) {
     const node=document.createElement(tag);
@@ -197,7 +191,7 @@ function setCoverImage(img,article,lang) {
     } else load();
 }
 function renderNews(articles,container,lang,strings) {
-    const visible=visibleNews(articles).slice(0,NEWS_LIMIT);
+    const visible=sortedNews(articles).slice(0,NEWS_LIMIT);
     const grid=document.createDocumentFragment();
     visible.forEach((article,index)=>{
         const content=(article.translations||{})[lang]||(article.translations||{}).en||
