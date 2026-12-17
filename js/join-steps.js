@@ -75,7 +75,7 @@
   if(mode==='calendar'&&!details.hidden){void chooseDate();return;}
   if(mode==='pending'&&!waitingForMode){
    waitingForMode=true;const version=resetVersion;submit.setAttribute('aria-busy','true');
-   modeReady.then(()=>{waitingForMode=false;submit.removeAttribute('aria-busy');if(version===resetVersion&&!submit.disabled&&form.checkValidity())form.requestSubmit(submit);});
+   modeReady.then(()=>{waitingForMode=false;submit.removeAttribute('aria-busy');if(mode!=='retry'&&version===resetVersion&&!submit.disabled&&form.checkValidity())form.requestSubmit(submit);});
   }
  },true);
  form.addEventListener('reset',()=>{resetVersion++;booked=false;if(mode==='calendar')toDetails();});
