@@ -16,6 +16,7 @@
  function toDetails(){transition++;details.hidden=false;date.hidden=true;back.disabled=false;}
  function activate(available){
   if(booked||mode==='direct'||available&&mode!=='pending')return;
+  if(!available&&!confirmedOutage){retryNotice();return;}
   clearTimeout(healthTimer);mode=available?'calendar':'direct';form.dataset.applicationMode=mode;date.classList.remove('application-calendar-probe');date.removeAttribute('aria-hidden');date.inert=false;date.hidden=true;
   setActionLabel(available?nextLabel:submitLabel);
   if(!available){toDetails();date.hidden=true;date.inert=true;date.setAttribute('aria-hidden','true');}
@@ -31,17 +32,27 @@
   oldText.className=newText.className='application-action-label';submit.replaceChildren(oldText,newText);
   Promise.all([oldText.animate([{opacity:1},{opacity:0}],{duration:220,easing:'ease-in-out',fill:'forwards'}).finished,newText.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-in-out',fill:'forwards'}).finished]).catch(()=>{}).then(()=>{if(version===labelVersion&&newText.parentNode===submit)submit.replaceChildren(newText);});
  }
+ let confirmedOutage=false;
+ function retryNotice(){
+   if(booked||mode==='direct')return;
+   mode='retry';form.dataset.applicationMode=mode;
+   toDetails();
+   setActionLabel(document.documentElement.lang==='tr'?'Takvimi yeniden dene':'Retry calendar');
+   resolveMode();
+ }
  async function verifyPublication(){
+  confirmedOutage=false;
   try{
    const response=await fetch('https://europe-west1-vertex-ai-1618.cloudfunctions.net/getInterviewAvailability',{cache:'no-store',signal:AbortSignal.timeout(8500)});
    const result=response.ok?await response.json():null;
+   confirmedOutage=result?.available===false&&result.reason==='team_unavailable'&&Number.isFinite(result.checkedAt)&&Math.abs(Date.now()-result.checkedAt)<30000;
    verified=result?.available===true&&Number.isFinite(result.checkedAt)&&Math.abs(Date.now()-result.checkedAt)<30000;verifiedAt=Date.now();
   }catch{verified=false;}
   return verified;
  }
  async function chooseDate(){
   if(mode!=='calendar')return;
-  if(Date.now()-verifiedAt>15000){submit.setAttribute('aria-busy','true');const available=await verifyPublication();submit.removeAttribute('aria-busy');if(!available){activate(false);form.requestSubmit(submit);return;}}
+  if(Date.now()-verifiedAt>15000){submit.setAttribute('aria-busy','true');const available=await verifyPublication();submit.removeAttribute('aria-busy');if(!available){activate(false);if(mode==='direct')form.requestSubmit(submit);return;}}
   if(window.validateVertexPhone&&!await window.validateVertexPhone()){document.getElementById('joinPhone').reportValidity();return;}
   const invalid=[...details.querySelectorAll('input,textarea,select')].find(input=>!input.checkValidity());if(invalid){invalid.reportValidity();return;}
   const ticket=++transition,reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -55,6 +66,12 @@
  form.addEventListener('submit',event=>{
   if(mode==='direct'||booked)return;
   event.preventDefault();event.stopImmediatePropagation();
+  if(mode==='retry'){
+   if(!embedReady){location.reload();return;}
+   mode='pending';
+   void verifyPublication().then(activate);
+   return;
+  }
   if(mode==='calendar'&&!details.hidden){void chooseDate();return;}
   if(mode==='pending'&&!waitingForMode){
    waitingForMode=true;const version=resetVersion;submit.setAttribute('aria-busy','true');

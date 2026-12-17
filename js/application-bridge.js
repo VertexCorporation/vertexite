@@ -70,7 +70,36 @@
     try { sessionStorage.removeItem(KEY); } catch {}
   }
 
+  let client;
+  async function initCheck(){
+    const response=await fetch('/join-app-check.json',{cache:'no-store'});
+    if(!response.ok) throw Error();
+    const {firebase,siteKey}=await response.json();
+    if(!firebase?.appId||!firebase.apiKey||!siteKey) throw Error();
+    const [{initializeApp},{initializeAppCheck,ReCaptchaEnterpriseProvider,getToken}]=await Promise.all([
+      import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check.js')
+    ]);
+    const check=initializeAppCheck(initializeApp(firebase,'vertex-join'),{
+      provider:new ReCaptchaEnterpriseProvider(siteKey),isTokenAutoRefreshEnabled:true
+    });
+    return async()=> (await getToken(check)).token;
+  }
   async function submit(data) {
+    let token;
+    try {
+      client ||= initCheck();
+      token=await (await client)();
+      if(!token) throw Error();
+    } catch {
+      client=undefined;
+      throw Object.assign(Error('Verification failed'),{code:'attestation-required',status:403});
+    }
+    data={...data};
+    for(const key of ['terms','contract','doctrine']){
+      if(document.getElementById(key+'Check')?.checked!==true) throw Object.assign(Error('Consent required'),{status:400});
+      data[key+'Accepted']=true;
+    }
     // Cal.com emits the booking event; the browser persists immediately and
     // retries temporary transport errors without making the applicant click again.
     // The backend uses the booking UID as an idempotency key.
@@ -82,7 +111,7 @@
         try {
           response = await fetch(URLS[i], {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "X-Firebase-AppCheck": token, "Content-Type": "application/json" },
             body: JSON.stringify(data),
             signal: AbortSignal.timeout(20000),
             credentials: "omit"
@@ -115,7 +144,13 @@
       "guardian-expired":"guardianExpired", "guardian-required":"guardianRequired",
       "under-minimum-age":"minimumAge"
     };
-    const message = t()[feedback[error?.code]] || (error?.status === 409 ? t().conflict : t().failure);
+    const messagesByCode={
+      'duplicate-application':['Bu e-posta ile bir başvuru zaten var.','An application already exists for this email.'],
+      'attestation-required':['Güvenlik doğrulaması tamamlanamadı. Lütfen tekrar dene.','Verification failed. Please retry.'],
+      'booking-required':['Takvimi tekrar açıp randevu seç.','Reopen the calendar and choose an interview.'],
+      'invalid-booking':['Mülakat saatini ve rezervasyondaki e-postanı kontrol et.','Check the interview time and booking email.']
+    };
+    const message = messagesByCode[error?.code]?.[document.documentElement.lang==='tr'?0:1] || t()[feedback[error?.code]] || (error?.status === 409 ? t().conflict : t().failure);
     console.error("[APPLICATION] Persistence not confirmed", { status: error?.status || null, kind: error?.name || "error" });
     if (!statusBox) { alert(message); return; }
     statusBox.className = "interview-status-box";
