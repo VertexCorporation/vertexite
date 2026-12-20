@@ -9,20 +9,57 @@ const locale=[params.get('lang'),saved,...navigator.languages,'en']
 const ui=translations[locale],root=document.documentElement;
 root.lang=locale;
 root.dir=locale==='ar'?'rtl':'ltr';
-for(const [code,{name}] of Object.entries(translations)){
- const option=new Option(name,code,false,code===locale);
- option.lang=code;
- $('lang').append(option)
+const choose=$('choose'),panel=$('panel'),languages=$('languages');
+text('current',ui.name);
+choose.ariaLabel=ui.language+' · '+ui.name;
+function showLanguages(open){
+ choose.setAttribute('aria-expanded',open);
+ languages.classList.toggle('open',open);
+ if(open){
+  const active=panel.querySelector('[aria-current]');
+  panel.scrollTop=active.offsetTop-panel.clientHeight/2;
+  active.focus({preventScroll:true})
+ }
 }
-text('code',locale.toUpperCase());
-$('lang').ariaLabel=ui.language;
-$('lang').onchange=()=>{
+for(const [code,{name}] of Object.entries(translations)){
  const url=new URL(location.href);
- url.searchParams.set('lang',$('lang').value);
- try{localStorage.setItem('design-language',$('lang').value)}catch{}
- location.assign(url)
+ url.searchParams.set('lang',code);
+ const option=document.createElement('a');
+ option.href=url.href;
+ option.lang=code;
+ option.textContent=name;
+ if(code===locale)option.setAttribute('aria-current','true');
+ option.onclick=()=>{
+  try{localStorage.setItem('design-language',code)}catch{}
+  url.hash=location.hash;
+  option.href=url.href
+ };
+ panel.append(option)
+}
+choose.onclick=()=>showLanguages(!languages.classList.contains('open'));
+languages.onkeydown=e=>{
+ if(e.key==='Escape'){showLanguages(false);choose.focus()}
+ if(['ArrowDown','ArrowUp'].includes(e.key)){
+  e.preventDefault();
+  if(e.target===choose)return showLanguages(true);
+  (e.key==='ArrowDown'?e.target.nextElementSibling:e.target.previousElementSibling)?.focus()
+ }
 };
-$('menu').firstElementChild.textContent=ui.menu;
+for(const type of ['pointerdown','focusin'])document.addEventListener(type,e=>{
+ if(!languages.contains(e.target))showLanguages(false)
+});
+const header=document.querySelector('header');
+function compact(){header.classList.toggle('scrolled',scrollY>20)}
+compact();
+addEventListener('scroll',compact,{passive:true});
+for(const el of [root,panel]){
+ let timer;
+ (el===root?document:el).addEventListener('scroll',()=>{
+  el.style.setProperty('--thumb','.36');
+  clearTimeout(timer);
+  timer=setTimeout(()=>el.style.removeProperty('--thumb'),850)
+ },{passive:true})
+}
 text('guides',ui.grid);
 text('reset',ui.reset);
 text('specimen',ui.hello);
@@ -61,15 +98,11 @@ function fade(id){
  animate(box,[{opacity:.2},{opacity:1}],360)
 }
 const link=(id,caption)=>{const a=document.createElement('a');a.href='#'+id;a.textContent=caption;return a};
-function toggle(open){$('index').hidden=!open;$('menu').setAttribute('aria-expanded',open)}
-$('menu').onclick=()=>toggle($('index').hidden);
-$('index').onclick=()=>toggle(false);
-document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
 const chapters=[...document.querySelectorAll('.chapter')];
 const titles=chapters.map((s,i)=>{
  const h=s.querySelector('h2'),name=h.textContent,number=String(i+1).padStart(2,'0');
  h.insertAdjacentHTML('beforeend','<sup>('+number+')</sup>');
- const a=link(s.id,name);a.insertAdjacentHTML('afterbegin','<small>'+number+'</small>');$('index').append(a);return name
+ const a=link(s.id,name);$('index').append(a);return name
 });
 const img=(src,alt='')=>{const el=new Image();el.alt=alt;el.src=src.startsWith('data:')?src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src);return el};
 function btn(s,f){const b=document.createElement('button');b.textContent=s;b.onclick=f;return b}
@@ -314,7 +347,7 @@ if(!reduced.matches&&matchMedia('(pointer:fine)').matches){
  addEventListener('wheel',event=>{
   const {deltaMode,deltaY,target}=event;
   if(!event.cancelable||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||
-     event.deltaX||!deltaY||target.closest('input,select,dialog,[contenteditable],#categories')||
+     event.deltaX||!deltaY||target.closest('#panel,input,select,dialog,[contenteditable],#categories')||
      (!deltaMode&&(!Number.isInteger(deltaY)||Math.abs(deltaY)<80))){
    stop();return
   }
