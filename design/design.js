@@ -35,21 +35,29 @@ function downloads(id,source,name){
   const im=img(source);await im.decode();const c=document.createElement('canvas');c.width=c.height=photo?im.naturalWidth:1024;c.getContext('2d').drawImage(im,0,0,c.width,c.height);save(c.toDataURL(),name+'.png')
  }))
 }
-const sample=['star','world','bolt','home','ghost','sun','library','music','bell'];
-[0,1,2,4,3].forEach((v,i)=>{
- const a=link(chapters[v].id,'');a.className='card';a.setAttribute('aria-label',titles[v]);a.style.setProperty('--step',[.4,-.5,-.35,.45,.12][i]);a.style.setProperty('--delay',i*.08+'s');
- if(i===0)a.append(img(marks.Vertex));
- if(i===1)a.append('Aa');
- if(i===2)a.innerHTML='<div class="sample">'+['#fafaf9','#bbbcb8','#6b6e76','#1a1b1e'].map(c=>'<i style="background:'+c+'"></i>').join('')+'</div>';
- if(i===3){const m=document.createElement('div');m.className='mini';sample.forEach(k=>m.append(img(icons.find(x=>x.key===k).on)));a.append(m)}
- if(i===4)a.append(img(avatar({b:0,e:4,m:1,g:0,a:8},true)));
- if(i<4)a.insertAdjacentHTML('beforeend','<small>'+titles[v]+'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 14 14 2M3 2H14V13"/></svg></small>');
- $('deck').append(a)
+chapters.forEach((section,i)=>{
+ const a=link(section.id,titles[i]);
+ a.insertAdjacentHTML('afterbegin','<small>0'+(i+1)+'</small>');
+ $('shortcuts').append(a)
 });
+// Keep every contour concentric with the artwork in logo.svg.
+const echo=$('echo');
+for(let i=0;i<44;i++){
+ const ring=document.createElementNS('http://www.w3.org/2000/svg','polygon');
+ ring.setAttribute('points','112.5,38 200.5,189 24.5,189');
+ ring.setAttribute('stroke-width','.36');
+ ring.setAttribute('vector-effect','non-scaling-stroke');
+ ring.setAttribute('opacity',.78-i*.016);
+ ring.setAttribute('transform',`translate(112.5 138.667) rotate(${i*i*.038}) scale(${1.18+i*.053}) translate(-112.5 -138.667)`);
+ echo.append(ring)
+}
 if(!reduced.matches){
  const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(isIntersecting){target.animate([{transform:'translateY(42px)',opacity:0,filter:'blur(7px)'},{transform:'none',opacity:1,filter:'blur(0px)'}],{duration:630,easing:'cubic-bezier(.18,.78,.23,1)'});observer.unobserve(target)}}));
  document.querySelectorAll('.heading,.stage').forEach(el=>observer.observe(el));
- addEventListener('scroll',()=>{if(scrollY<innerHeight*1.5)$('deck').style.setProperty('--drift',Math.min(260,scrollY*.38)+'px')},{passive:true})
+ const respond=()=>echo.style.setProperty('--turn',Math.min(36,scrollY*.05)+'deg');
+ respond();
+ addEventListener('scroll',respond,{passive:true})
+
 }
 options('brands',Object.keys(marks),i=>{
  const [name,src]=Object.entries(marks)[i],im=img(src,name);if(name==='Mergen')im.className='photo';
@@ -69,16 +77,16 @@ options('modes',[t('Açık','Light'),t('Koyu','Dark')],i=>{
  const b=btn(labels[j],async()=>{try{await navigator.clipboard.writeText(c);text('toast',c+t(' kopyalandı',' copied'));clearTimeout(timer);timer=setTimeout(()=>text('toast',''),1800)}catch{prompt('HEX',c)}});
  b.style.background=c;b.style.color=(i?j>=4:j<4)?'#111':'white';b.insertAdjacentHTML('beforeend','<code>'+c+'</code>');return b
  }))
-});
+},1);
 const v={b:0,e:0,m:1,g:0,a:0};
 function draw(){
- const svg=avatar(v,true);
+ const svg=avatar(v);
  $('face').innerHTML=svg;
  text('bodyname',t(bodies[v.b][0],['Core','Curve','Piko','Sprout','Arch','Ticket','Bolt','Cube','Wave','Crown'][v.b]));
  [...$('shapes').children].forEach((b,i)=>b.setAttribute('aria-pressed',v.b===i));
  downloads('avatarfiles',svg,'Cortex-'+(v.b+1))
 }
-bodies.forEach((body,i)=>{const b=btn('',()=>{v.b=i;draw()});b.append(img(avatar({...v,b:i},true),String(i+1)));$('shapes').append(b)});
+bodies.forEach((body,i)=>{const b=btn('',()=>{v.b=i;draw()});b.append(img(avatar({...v,b:i}),String(i+1)));$('shapes').append(b)});
 for(const [key,label,n] of [['e',t('Gözler','Eyes'),eyes.length],['m',t('Ağız','Mouth'),mouths.length],['g',t('Gözlük','Glasses'),glasses.length]]){
  $('parts').append(btn(label,()=>{if(key==='e'&&v.g===3)v.g=0;v[key]=(v[key]+1)%n;draw()}))
 }
@@ -105,7 +113,7 @@ options('styles',styles,i=>{outline=i;render()});
 let motion=0;
 function replay(){
  const el=img(marks.Vertex);$('move').replaceChildren(el);el.style.animation='none';
- if(!reduced.matches)el.animate([[{filter:'blur(25px)',opacity:0,transform:'translateY(44px)'},{filter:'blur(0px)',opacity:1,transform:'none'}],[{transform:'rotate(-28deg) translateY(95%)',opacity:0},{transform:'rotate(5deg) translateY(-5%)',opacity:1},{transform:'none'}],[{transform:'scale(.6)'},{transform:'scale(1.2)'},{transform:'scale(1)'}]][motion],{duration:+$('speed').value,easing:'cubic-bezier(.18,.78,.23,1)'})
+ if(!reduced.matches)el.animate([[{filter:'invert(1) blur(25px)',opacity:0,transform:'translateY(44px)'},{filter:'invert(1) blur(0px)',opacity:1,transform:'none'}],[{transform:'rotate(-28deg) translateY(95%)',opacity:0},{transform:'rotate(5deg) translateY(-5%)',opacity:1},{transform:'none'}],[{transform:'scale(.6)'},{transform:'scale(1.2)'},{transform:'scale(1)'}]][motion],{duration:+$('speed').value,easing:'cubic-bezier(.18,.78,.23,1)'})
 }
 options('moves',[t('Belirme','Reveal'),t('Kart','Card'),t('Yay','Spring')],i=>{motion=i;replay()});
 $('replay').onclick=replay;$('speed').oninput=()=>text('ms',$('speed').value+' ms');$('speed').oninput();
