@@ -9,18 +9,19 @@
 <meta name="description" content="Vertex’in görsel kimliğini keşfet. Logoları indir, yazı tiplerini dene ve kendi Cortex maskotunu oluştur.">
 <link rel="icon" href="/assets/logo.svg">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/design/design.css?v=3">
+<link rel="stylesheet" href="/design/design.css?v=4">
 <script defer src="/js/vertex-icons.js?v=design1"></script>
 <script defer src="/design/marks.js?v=1"></script>
-<script defer src="/design/design.js?v=3"></script>
+<script defer src="/design/locales.js?v=1"></script>
+<script defer src="/design/design.js?v=4"></script>
 </head>
 <body>
 
-<header><a href="#top" class="word"><img src="/assets/logo.svg" alt="">Vertex <em>Design</em></a><div class="row"><button id="lang">EN</button><button id="menu" aria-expanded="false" aria-controls="index"><span data-en="Menu">Menü</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M1 12h22M4 4l16 16M4 20 20 4" stroke="currentColor" stroke-width="2.6"/></svg></b></button></div></header>
+<header><a href="#top" class="word"><img src="/assets/logo.svg" alt="">Vertex <em>Design</em></a><div class="row"><label class="locale"><span id="code"></span><select id="lang"></select></label><button id="menu" aria-expanded="false" aria-controls="index"><span>Menü</span></button></div></header>
 <nav id="index" hidden></nav>
 <main id="top">
 <section class="hero">
-<h1 lang="en">VERTEX<br>DESIGN</h1>
+<h1 lang="en"><span>VERTEX</span><span>DESIGN</span></h1>
 <div class="signal" aria-hidden="true">
 <svg viewBox="0 0 225 225" fill="none" stroke="currentColor" stroke-linejoin="round"><g id="echo"></g></svg>
 <img src="/assets/logo.svg" alt="">
@@ -28,32 +29,32 @@
 <div id="shortcuts"></div>
 </section>
 <section id="logos" class="chapter">
-<div class="heading"><h2 data-en="Logos">Logolar</h2><p data-en="Choose a mark to preview its geometry and download the artwork.">Bir logo seç, geometrisini incele ve dosyasını indir.</p></div>
-<div class="stage" id="brand"><div class="stage-top"><div class="options" id="brands"></div><button id="guides" aria-pressed="false" data-en="Grid">Izgara</button></div><div id="mark"></div><div class="stage-bottom"><strong id="markname"></strong><div class="row" id="files"></div></div></div>
+<div class="heading"><h2>Logolar</h2><p>Bir logo seç, geometrisini incele ve dosyasını indir.</p></div>
+<div class="stage" id="brand"><div class="stage-top"><div class="options" id="brands"></div><button id="guides" aria-pressed="false">Izgara</button></div><div id="mark"></div><div class="stage-bottom"><strong id="markname"></strong><div class="row" id="files"></div></div></div>
 </section>
 <section id="type" class="chapter">
-<div class="heading"><h2 data-en="Typography">Tipografi</h2><p data-en="Try a headline in Anton, a title in Poppins or a paragraph in Ubuntu.">Anton ile bir manşet, Poppins ile bir başlık, Ubuntu ile bir paragraf dene.</p></div>
+<div class="heading"><h2>Tipografi</h2><p>Anton ile bir manşet, Poppins ile bir başlık, Ubuntu ile bir paragraf dene.</p></div>
 <div class="stage" id="typebox"><div id="fonts" class="options"></div><div id="specimen" role="textbox" aria-multiline="true" aria-label="Metin / Text" contenteditable="plaintext-only" spellcheck="false">Merhaba!</div>
-<div class="stage-bottom"><label><span data-en="Size">Boyut</span> <input id="scale" type="range" min="24" max="220" value="145"> <output id="px"></output></label><button id="reset" data-en="Reset">Sıfırla</button></div></div>
+<div class="stage-bottom"><label><span>Boyut</span> <input id="scale" type="range" min="24" max="220" value="145"> <output id="px"></output></label><button id="reset">Sıfırla</button></div></div>
 </section>
 <section id="color" class="chapter">
-<div class="heading"><h2 data-en="Color">Renkler</h2><p data-en="The two palettes used on Vertex’s website. Select a swatch to copy its HEX value.">Vertex sitesinin iki renk paleti. HEX kodunu kopyalamak için bir renge dokun.</p></div>
+<div class="heading"><h2>Renkler</h2><p>Vertex sitesinin iki renk paleti. HEX kodunu kopyalamak için bir renge dokun.</p></div>
 <div class="options" id="modes"></div><div id="swatches"></div>
 </section>
 <section id="mascots" class="chapter">
-<div class="heading"><h2 data-en="Mascots">Maskotlar</h2><p data-en="Ten silhouettes, one Cortex. Give it a new expression or a pair of glasses.">On silüet, tek Cortex. Yüz ifadesini değiştir, gözlük tak veya yeni bir gövde seç.</p></div>
-<div class="stage" id="studio"><div class="stage-top"><span id="bodyname"></span><button id="shuffle" data-en="Shuffle ↻">Karıştır ↻</button></div><div id="face"></div><div id="shapes"></div>
+<div class="heading"><h2>Maskotlar</h2><p>On silüet, tek Cortex. Yüz ifadesini değiştir, gözlük tak veya yeni bir gövde seç.</p></div>
+<div class="stage" id="studio"><div class="stage-top"><span id="bodyname"></span><button id="shuffle">Karıştır ↻</button></div><div id="face"></div><div id="shapes"></div>
 <div class="stage-bottom"><div class="options" id="parts"></div><div class="row" id="avatarfiles"></div></div></div>
 </section>
 <section id="icons" class="chapter">
-<div class="heading"><h2 data-en="Icons">İkonlar</h2><p data-en="100 symbols drawn for Vertex products. Select one to see the available styles.">Vertex ürünleri için çizilen 100 simge. Mevcut biçimleri görmek için birini seç.</p></div>
+<div class="heading"><h2>İkonlar</h2><p>Vertex ürünleri için çizilen 103 simge. Mevcut biçimleri görmek için birini seç.</p></div>
 <div class="tools"><input type="search" id="search" aria-label="İkon ara / Search icons"><div class="options" id="styles"></div><output id="count"></output></div>
-<div class="options" id="categories"></div><div id="iconsList"></div><p id="empty" hidden data-en="No results. Try another word or style.">Sonuç yok. Farklı bir sözcük veya biçim dene.</p>
+<div class="options" id="categories"></div><div id="iconsList"></div><p id="empty" hidden>Sonuç yok. Farklı bir sözcük veya biçim dene.</p>
 </section>
 <section id="motion" class="chapter">
-<div class="heading"><h2 data-en="Motion">Hareket</h2><p data-en="Try the transitions used on this page. Adjust the duration and replay the animation.">Bu sayfadaki geçişleri dene. Süreyi değiştirip hareketi yeniden oynat.</p></div>
-<div class="stage" id="play"><div class="options" id="moves"></div><div id="move"></div><div class="stage-bottom"><label><input type="range" min="200" max="1600" step="50" value="750" id="speed"> <output id="ms"></output></label><button id="replay" data-en="Replay ↻">Tekrar oynat ↻</button></div></div>
-<a href="#top" class="back" data-en="Back to top ↑">Başa dön ↑</a>
+<div class="heading"><h2>Hareket</h2><p>Bu sayfadaki geçişleri dene. Süreyi değiştirip hareketi yeniden oynat.</p></div>
+<div class="stage" id="play"><div class="options" id="moves"></div><div id="move"></div><div class="stage-bottom"><label><input type="range" min="200" max="1600" step="50" value="750" id="speed"> <output id="ms"></output></label><button id="replay">Tekrar oynat ↻</button></div></div>
+<a href="#top" class="back">Başa dön ↑</a>
 </section>
 </main>
 <dialog id="detail"><div class="stage-top"><strong id="name"></strong><button id="close" aria-label="Kapat / Close">×</button></div><div id="big"></div><div id="version" class="options"></div><div class="stage-bottom"><code id="path"></code><div class="row" id="downloads"></div></div></dialog>
