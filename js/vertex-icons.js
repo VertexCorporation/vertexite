@@ -802,6 +802,7 @@ const icons=[
   "off": null
  }
 ];
+if(document.documentElement.hasAttribute('data-design')){window.vertexIcons=icons;return}
 const tr=document.documentElement.lang==='tr';
 const $=id=>document.getElementById(id);
 const labels=tr?['Tümü','Menü','Gezinme','Araçlar','İşlemler','Ayarlar','Günlük','İletişim','Kişisel','Teknoloji']:['All','Menu','Navigation','Tools','Actions','Settings','Everyday','Communication','Personal','Technology'];

@@ -159,6 +159,11 @@ function localizedRedirect(request, url, page) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url), parts = url.pathname.split('/').filter(Boolean);
+    if (url.pathname === '/') {
+      if (url.hostname !== 'design.vertexishere.com') return env.ASSETS.fetch(request);
+      url.pathname = '/design/';
+      return env.ASSETS.fetch(new Request(url, request));
+    }
     if (/^\/(?:expanse|research)(?:\.html|\/)?$/.test(url.pathname)) {
       return localizedRedirect(request, url, 'expanse');
     }
