@@ -147,3 +147,25 @@ html[dir="rtl"] .more-info-card:is(:hover,:focus-visible) .more-info-arrow{trans
 
 #more-info{scroll-margin-top:clamp(85px,10vh,125px)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+/* Design gallery entry, separate from the nine document cards. */
+.more-info .icon-gallery-link {
+  display:flex;align-items:center;gap:20px;
+  padding:20px clamp(16px,2.4vw,32px);margin-block:0 clamp(12px,1.5vw,20px);
+  color:var(--text);background:var(--surface,var(--bg));text-decoration:none;
+  border:1px solid var(--border);border-radius:var(--radius-m);
+  transition:border-color .2s;
+}
+.icon-gallery-link:is(:hover,:focus-visible){border-color:currentColor}
+.icon-gallery-link strong{display:block;font:600 18px/1.4 Poppins,sans-serif}
+.icon-gallery-link small{display:block;margin-top:3px;font-size:14px;line-height:1.5;color:var(--text-muted)}
+.icon-gallery-link .icon-strip{display:flex;gap:clamp(14px,2.5vw,34px);margin-inline-start:auto}
+.icon-gallery-link svg{display:block;width:30px;height:30px;flex:none}
+.icon-gallery-link .icon-forward{width:22px;height:22px}
+[dir="rtl"] .icon-gallery-link .icon-forward{transform:scaleX(-1)}
+@media(max-width:700px){
+  .more-info .icon-gallery-link{gap:12px;padding:16px}
+  .icon-gallery-link strong{font-size:16px}
+  .icon-gallery-link small{font-size:13px}
+  .icon-gallery-link .icon-strip svg:not(:first-child){display:none}
+}

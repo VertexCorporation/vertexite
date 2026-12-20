@@ -519,7 +519,7 @@ const icons=[
   "en": "Email",
   "group": 7,
   "on": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"#000\" stroke=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill-rule=\"evenodd\"><path d=\"M7 3h10a5 5 0 0 1 5 5v8a5 5 0 0 1 -5 5h-10a5 5 0 0 1 -5 -5v-8a5 5 0 0 1 5 -5ZM4.8 7.5Q4.6 5.7 6.1 6.1L11 10Q12 10.8 13 10L17.9 6.1Q19.4 5.7 19.2 7.5L13.5 12Q12 13 10.5 12Z\"/></svg>",
-  "off": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill-rule=\"evenodd\"><path d=\"M6.5 3.8h11a4 4 0 0 1 4 4v8.399999999999999a4 4 0 0 1 -4 4h-11a4 4 0 0 1 -4 -4v-8.399999999999999a4 4 0 0 1 4 -4ZM5 7l6 4.6q1 .8 2 0L19 7\"/></svg>"
+  "off": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill-rule=\"evenodd\"><path d=\"M6.5 3.8h11a4 4 0 0 1 4 4v8.4a4 4 0 0 1 -4 4h-11a4 4 0 0 1 -4 -4v-8.4a4 4 0 0 1 4 -4ZM6 7.8 11 11.6Q12 12.4 13 11.6L18 7.8\"/></svg>"
  },
  {
   "key": "people",
