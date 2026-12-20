@@ -245,7 +245,7 @@ function network(fill){
  return symbol('<path fill="none" d="M7 17 11 7M13 7l4 10M8 19h8"/><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/>',fill)
 }
 function idea(fill){
- return symbol('<path d="M9 17C9 14 5 13 5 9A7 7 0 0 1 19 9C19 13 15 14 15 17Z"/><path d="M9.5 20h5M11 22h2"/>',fill)
+ return symbol('<path d="M9 17Q9 15 7 14A7 7 0 1 1 17 14Q15 15 15 17Z"/><path d="M9.5 21h5"/>',fill)
 }
 for(const [key,tr,en,paint] of [
  ['brain','Zekâ','Intelligence',brain],
@@ -254,7 +254,7 @@ for(const [key,tr,en,paint] of [
 ])icons.push({key,tr,en,group:9,on:paint(true),off:paint(false)});
 const names=new Map(iconKeys.map((k,i)=>[k,ui.icons?.[i]]));
 const labelFor=i=>names.get(i.key)||(locale==='tr'?i.tr:i.en);
-const aliases={brain:'beyin yapay zeka ai artificial intelligence', 'neural-network':'ai yapay zeka neural ağ',reasoning:'ai yapay zeka düşünme fikir logic düşünce'};
+const aliases={brain:'beyin yapay zeka ai artificial intelligence', 'neural-network':'ai yapay zeka neural ağ',reasoning:'ai yapay zeka ampul bulb lightbulb düşünme fikir logic düşünce'};
 const filename=i=>({lock_reset:'reset','neural-network':'network'}[i.key]||i.key);
 const styles=ui.styles,norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i');
 let outline=0,category=0;

@@ -39,4 +39,31 @@
  add('info','Bilgi','Info',5,'about hakkında information',disc,'M12 11v6m0-10v.2');
  add('tag','Etiket','Tag',3,'label fiyat','M3 5q0-2 2-2h7l9 9q1 1 0 2l-7 7q-1 1-2 0l-9-9Z','M8 6.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 1 1 0-3Z');
  add('notes','Notlar','Notes',3,'not defteri notebook memo','M7 3h11q2 0 2 2v14q0 2-2 2H7q-2 0-2-2V5q0-2 2-2Z','M10 8h6m-6 4h4','M3 7h2m-2 5h2m-2 5h2');
+
+ // Feedback and navigation
+ add('heart','Kalp','Heart',8,'favorite favori sev beğeni','M12 21C10 19 2 14 2 8.5A5.5 5.5 0 0 1 12 5.5 5.5 5.5 0 0 1 22 8.5C22 14 14 19 12 21Z');
+ add('like','Beğen','Like',7,'thumbs up olumlu faydalı','M7 10Q10 8 11 3Q11 1.5 13 2.5Q15 3.5 14 9H19Q22 9 21 13L19.5 18Q19 21 16 21H7ZM3 10H4V21H3Z');
+ add('dislike','Beğenme','Dislike',7,'thumbs down olumsuz beğenmedim','M17 14Q14 16 13 21Q13 22.5 11 21.5Q9 20.5 10 15H5Q2 15 3 11L4.5 6Q5 3 8 3H17ZM21 14H20V3H21Z');
+ add('more','Diğer','More',2,'options dots ellipsis seçenekler üç nokta', [5,12,19].map(x=>'M'+x+' 10.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 1 1 0-3Z').join(''));
+ add('menu','Menü','Menu',2,'hamburger gezinme navigation','M3 5h18v1H3ZM3 11.5h18v1H3ZM3 18h13v1H3Z');
+ add('sidebar','Yan panel','Sidebar',2,'drawer side panel kenar çubuğu',panel,'M9 4v16');
+ add('grid','Izgara','Grid',2,'apps görünüm uygulamalar', [4,11,18].flatMap(y=>[4,11,18].map(x=>'M'+x+' '+y+'h2v2h-2Z')).join(''));
+ add('list','Liste','List',2,'rows satır maddeler',[5,12,19].map(y=>'M3 '+y+'h1v1H3ZM9 '+y+'h12v1H9Z').join(''));
+ add('logout','Çıkış','Sign out',5,'oturumu kapat exit log out','M12 3H6Q3 3 3 6V18Q3 21 6 21H12V16H10a4 4 0 0 1 0-8h2Z','','M10 12h12m-4-4 4 4-4 4');
+ add('profile','Profil','Profile',8,'user account hesap kişi kullanıcı','M12 2.5a4 4 0 1 1 0 8 4 4 0 1 1 0-8ZM4 19C4 11 20 11 20 19Q20 21 18 21H6Q4 21 4 19Z');
+ add('badge','Doğrulama','Verification',8,'verified onay rozet doğrulanmış','M10 3Q12 1 14 3L16 4Q20 4 20 8L21 10Q23 12 21 14L20 16Q20 20 16 20L14 21Q12 23 10 21L8 20Q4 20 4 16L3 14Q1 12 3 10L4 8Q4 4 8 4Z','M8 12l3 3 5-6');
+ add('crown','Taç','Crown',8,'premium pro plus ultra abonelik','M5 17 2.5 6 8 10 12 3 16 10 21.5 6 19 17Z','','M6 20.5h12');
+
+ // Creation and productivity
+ add('scan','Tara','Scan',3,'scanner tarama belge ocr','M7 7h10v10H7Z','M7 12h10','M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3m0 8v3q0 2-2 2h-3m-8 0H5q-2 0-2-2v-3');
+ add('crop','Kırp','Crop',4,'kes boyutlandır resize','M6 2h1v15h15v1H6ZM2 6h3v1H2ZM10 6h8v8h-1V7h-7ZM17 19h1v3h-1Z');
+ add('brush','Fırça','Brush',3,'paint çizim boya','M9 12 18 3Q22 1 21 5L13 15ZM3 21Q5 20 5 17A3.5 3.5 0 1 1 12 18Q11 22 3 21Z');
+ add('palette','Palet','Palette',3,'renk color colour paint','M12 2.5C25 2.5 24 17 16 15Q12 14 14 18Q16 22 10 21C0 19-1 3 12 2.5Z','M7 10h.4M11 6.8h.4M16 8h.4M7 15h.4');
+ add('wand','Sihirli değnek','Magic wand',3,'magic yapay zeka ai düzenle','M3 18 15 6 18 9 6 21Z','M12 9l3 3','M7 3v5M4.5 5.5h5M19 14v5m-2.5-2.5h5M20 3v1');
+ add('location','Konum','Location',6,'gps yer adres harita marker','M12 22Q4 15 4 10a8 8 0 1 1 16 0Q20 15 12 22Z','M12 7a3 3 0 1 1 0 6 3 3 0 1 1 0-6Z');
+ add('timer','Zamanlayıcı','Timer',6,'süre kronometre stopwatch','M12 5.5a8 8 0 1 1 0 16 8 8 0 1 1 0-16Z','M12 13.5l3-3.5','M10 2h4M19 7l1.5-1.5');
+ add('calculator','Hesap makinesi','Calculator',3,'matematik math','M7 2.5h10q3 0 3 3v13q0 3-3 3H7q-3 0-3-3v-13q0-3 3-3Z','M8 7h8M8 12h.2M12 12h.2M16 12h.2M8 17h.2M12 17h.2M16 17h.2');
+ add('book','Kitap','Book',6,'okuma reading kaynak','M12 6Q8 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q16 3 12 6Z','M12 6v15');
+ add('education','Eğitim','Education',6,'graduation school akademi okul mezuniyet','M2 8 12 3 22 8 12 13ZM6 13.5l6 3 6-3V18Q12 23 6 18Z','','M22 8v7');
+ add('trophy','Kupa','Trophy',8,'winner başarı ödül award','M6 3h12v6a6 6 0 1 1-12 0Z','','M6 5H2Q2 12 7 12M18 5h4q0 7-5 7M12 15v5m-4 1h8');
 })();
