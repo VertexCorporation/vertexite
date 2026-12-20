@@ -159,6 +159,12 @@ function localizedRedirect(request, url, page) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url), parts = url.pathname.split('/').filter(Boolean);
+    // Keep legacy gallery bookmarks pointed at the interactive collection.
+    const gallery = url.pathname.match(/^\/(tr\/ikonlar|en\/icons|ikonlar|icons)(?:\.html|\/)?$/);
+    if (gallery) {
+      const locale = gallery[1].endsWith('ikonlar') ? 'tr' : 'en';
+      return Response.redirect('https://design.vertexishere.com/?lang=' + locale + '#icons', 302);
+    }
     if (url.pathname === '/') {
       if (url.hostname !== 'design.vertexishere.com') return env.ASSETS.fetch(request);
       url.pathname = '/design/';
