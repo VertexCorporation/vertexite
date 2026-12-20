@@ -248,7 +248,10 @@
 /zh/download.html https://cortexishere.com 301
 
 # Vertex Icons
-/icons /en/icons 302
-/icons/ /en/icons 302
-/ikonlar /tr/ikonlar 302
-/ikonlar/ /tr/ikonlar 302
+/icons https://design.vertexishere.com/?lang=en#icons 302
+/icons/ https://design.vertexishere.com/?lang=en#icons 302
+/ikonlar https://design.vertexishere.com/?lang=tr#icons 302
+/ikonlar/ https://design.vertexishere.com/?lang=tr#icons 302
+
+/tr/ikonlar https://design.vertexishere.com/?lang=tr#icons 302
+/en/icons https://design.vertexishere.com/?lang=en#icons 302

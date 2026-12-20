@@ -87,7 +87,8 @@ draw();
 $('face').onpointermove=e=>{if(reduced.matches)return;const g=$('face').querySelector('.eyes'),r=$('face').getBoundingClientRect();g.setAttribute('transform','translate('+((e.clientX-r.left)/r.width-.5)*8+' '+((e.clientY-r.top)/r.height-.5)*8+')')};
 $('face').onpointerleave=()=>$('face').querySelector('.eyes').removeAttribute('transform');
 const styles=[t('Dolgulu','Filled'),t('Çizgisel','Outline')],norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i');
-let outline=0;
+let outline=0,category=0;
+options('categories',t(['Tümü','Menü','Gezinme','Araçlar','İşlemler','Ayarlar','Günlük','İletişim','Kişisel','Teknoloji'],['All','Menu','Navigation','Tools','Actions','Settings','Everyday','Communication','Personal','Technology']),i=>{category=i;render()});
 function details(i){
  text('name',t(i.tr,i.en));$('version').hidden=!i.off;
  options('version',styles,n=>{const s=n?i.off:i.on;$('big').replaceChildren(img(s));text('path',i.key+'.svg');downloads('downloads',s,i.key+(n?'-outline':''))},outline);
@@ -95,7 +96,7 @@ function details(i){
 }
 $('close').onclick=()=>$('detail').close();
 function render(){
- const q=norm($('search').value.trim()),items=icons.filter(i=>(!outline||i.off)&&norm(i.tr+' '+i.en+' '+i.key).includes(q));
+ const q=norm($('search').value.trim()),items=icons.filter(i=>(!category||category===i.group)&&(!outline||i.off)&&norm(i.tr+' '+i.en+' '+i.key).includes(q));
  $('iconsList').replaceChildren(...items.map(i=>{const b=btn(t(i.tr,i.en),()=>details(i));b.prepend(img(outline?i.off:i.on));return b}));
  $('empty').hidden=items.length>0;text('count',items.length+' / '+icons.length)
 }
@@ -108,5 +109,9 @@ function replay(){
 }
 options('moves',[t('Belirme','Reveal'),t('Kart','Card'),t('Yay','Spring')],i=>{motion=i;replay()});
 $('replay').onclick=replay;$('speed').oninput=()=>text('ms',$('speed').value+' ms');$('speed').oninput();
+if(!reduced.matches){
+ const runOnce=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){replay();runOnce.disconnect()}},{threshold:.4});
+ runOnce.observe($('play'))
+}
 if(reduced.matches){text('replay',t('Hareket azaltıldı','Reduced motion'));$('replay').disabled=true}
 if(location.hash){const el=$(location.hash.slice(1));if(el)requestAnimationFrame(()=>el.scrollIntoView())}
