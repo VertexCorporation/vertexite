@@ -75,7 +75,7 @@ $('close').ariaLabel=ui.close;
 $('search').ariaLabel=$('search').placeholder=ui.search;
 document.querySelectorAll('.heading').forEach((heading,i)=>{
  heading.querySelector('h2').textContent=ui.titles[i];
- heading.querySelector('p').textContent=ui.descriptions[i]
+ heading.querySelector('p').textContent=ui.descriptions[i].replace('{count}',iconKeys.length.toLocaleString(locale))
 });
 const ease='cubic-bezier(.18,.78,.23,1)';
 function animate(el,frames,duration=400,delay=0,easing=ease){
@@ -255,17 +255,18 @@ for(const [key,tr,en,paint] of [
 const names=new Map(iconKeys.map((k,i)=>[k,ui.icons?.[i]]));
 const labelFor=i=>names.get(i.key)||(locale==='tr'?i.tr:i.en);
 const aliases={brain:'beyin yapay zeka ai artificial intelligence', 'neural-network':'ai yapay zeka neural ağ',reasoning:'ai yapay zeka düşünme fikir logic düşünce'};
+const filename=i=>({lock_reset:'reset','neural-network':'network'}[i.key]||i.key);
 const styles=ui.styles,norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i');
 let outline=0,category=0;
 options('categories',ui.categories,i=>{category=i;render()});
 function details(i){
  text('name',labelFor(i));$('version').hidden=!i.off;
- options('version',styles,n=>{const s=n?i.off:i.on;swap('big',img(s));text('path',i.key+'.svg');downloads('downloads',s,i.key+(n?'-outline':''))},outline);
+ options('version',styles,n=>{const s=n?i.off:i.on;swap('big',img(s));text('path',filename(i)+'.svg');downloads('downloads',s,filename(i))},outline);
  $('detail').showModal()
 }
 $('close').onclick=()=>$('detail').close();
 function render(){
- const q=norm($('search').value.trim()),items=icons.filter(i=>(!category||category===i.group)&&(!outline||i.off)&&norm(i.tr+' '+i.en+' '+i.key+' '+labelFor(i)+' '+(aliases[i.key]||'')).includes(q));
+ const q=norm($('search').value.trim()),items=icons.filter(i=>(!category||category===i.group)&&(!outline||i.off)&&norm(i.tr+' '+i.en+' '+i.key+' '+filename(i)+' '+labelFor(i)+' '+(i.aliases||aliases[i.key]||'')).includes(q));
  $('iconsList').replaceChildren(...items.map(i=>{const b=btn(labelFor(i),()=>details(i));b.prepend(img(outline?i.off:i.on));return b}));
  observeTiles?.();
  $('empty').hidden=items.length>0;text('count',items.length+' / '+icons.length)
