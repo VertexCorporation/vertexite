@@ -65,5 +65,6 @@
  add('calculator','Hesap makinesi','Calculator',3,'matematik math','M7 2.5h10q3 0 3 3v13q0 3-3 3H7q-3 0-3-3v-13q0-3 3-3Z','M8 7h8M8 12h.2M12 12h.2M16 12h.2M8 17h.2M12 17h.2M16 17h.2');
  add('book','Kitap','Book',6,'okuma reading kaynak','M12 6Q8 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q16 3 12 6Z','M12 6v15');
  add('education','Eğitim','Education',6,'graduation school akademi okul mezuniyet','M2 8 12 3 22 8 12 13ZM6 13.5l6 3 6-3V18Q12 23 6 18Z','','M22 8v7');
+ add('pushpin','Sabitle','Pin',1,'pin unpin thumbtack attach sabitle iğne raptiye sohbet','M12.8 3.1q1-1 2 0l6.1 6.1q1 1 0 2t-2 .1l-.6-.5-4.1 4.1q.6 2.3-.6 4.5-.5.9-1.3.1L4.5 11.7q-.8-.8.1-1.3 2.2-1.2 4.5-.6l4.1-4.1-.5-.6q-.9-1 .1-2Z','','M8.4 15.6 2.8 21.2');
  add('trophy','Kupa','Trophy',8,'winner başarı ödül award','M6 3h12v6a6 6 0 1 1-12 0Z','','M6 5H2Q2 12 7 12M18 5h4q0 7-5 7M12 15v5m-4 1h8');
 })();
