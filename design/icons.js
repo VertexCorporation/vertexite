@@ -67,4 +67,19 @@
  add('education','Eğitim','Education',6,'graduation school akademi okul mezuniyet','M2 8 12 3 22 8 12 13ZM6 13.5l6 3 6-3V18Q12 23 6 18Z','','M22 8v7');
  add('pushpin','Sabitle','Pin',1,'pin unpin thumbtack attach sabitle iğne raptiye sohbet','M12.8 3.1q1-1 2 0l6.1 6.1q1 1 0 2t-2 .1l-.6-.5-4.1 4.1q.6 2.3-.6 4.5-.5.9-1.3.1L4.5 11.7q-.8-.8.1-1.3 2.2-1.2 4.5-.6l4.1-4.1-.5-.6q-.9-1 .1-2Z','','M8.4 15.6 2.8 21.2');
  add('trophy','Kupa','Trophy',8,'winner başarı ödül award','M6 3h12v6a6 6 0 1 1-12 0Z','','M6 5H2Q2 12 7 12M18 5h4q0 7-5 7M12 15v5m-4 1h8');
+ // Shared Cortex activity symbols. Preserve the existing solid terminal
+ // and the general-purpose calculator and memory icons.
+ icons.find(i=>i.key==='terminal').off='<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill-rule="evenodd"><path d="M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 10l3 3-3 3m6 0h4"/></svg>';
+ icons.push({
+  key:'memory-update',tr:'Hafıza güncellendi',en:'Memory updated',group:9,
+  aliases:'memory update notebook edit remember not defter kalem bellek',
+  on:'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#000" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill-rule="evenodd"><path d="M6 2H5a3 3 0 0 0-3 3v13a3 3 0 0 0 3 3h1ZM7.6 2H17a2 2 0 0 1 2 2v7.1a3.9 3.9 0 0 0-3.2 1.2l-5.1 5.1q-.6.6-.8 1.6L9.5 21H7.6ZM11.6 21.6l.5-2.5q.05-.3.4-.65l5.3-5.3a2.2 2.2 0 0 1 3.1 3.1l-5.3 5.3q-.3.3-.7.36l-2.6.5q-.9.1-.7-.81Z"/></svg>',
+  off:svg(path('M7 3v17M10 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12q2 0 2 2v5M12 21l.6-3 5.6-5.6a2 2 0 0 1 2.8 2.8L15.4 21l-3.4.5Z'))
+ });
+ icons.push({
+  key:'calculation',tr:'Hesaplama',en:'Calculation',group:3,
+  aliases:'hesap makinesi dört işlem math calculator arithmetic calculate',
+  on:'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#000" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill-rule="evenodd"><path d="M6.2 2h11.6A4.2 4.2 0 0 1 22 6.2v11.6a4.2 4.2 0 0 1-4.2 4.2H6.2A4.2 4.2 0 0 1 2 17.8V6.2A4.2 4.2 0 0 1 6.2 2ZM7.5 4.7q.8 0 .8.8v1.3h1.4q.8 0 .8.8t-.8.8H8.3v1.3q0 .8-.8.8t-.8-.8V8.4H5.3q-.8 0-.8-.8t.8-.8h1.4V5.5q0-.8.8-.8ZM14.4 5.4q.56-.56 1.13 0l1.02 1.02 1.02-1.02q.56-.56 1.13 0t0 1.13l-1.02 1.02 1.02 1.02q.56.56 0 1.13t-1.13 0l-1.02-1.02-1.02 1.02q-.56.56-1.13 0t0-1.13l1.02-1.02-1.02-1.02q-.56-.56 0-1.13ZM5.3 15.9h4.4a.8.8 0 0 1 0 1.6H5.3a.8.8 0 0 1 0-1.6ZM14.5 14.4h4.4a.8.8 0 0 1 0 1.6H14.5a.8.8 0 0 1 0-1.6ZM14.5 17.5h4.4a.8.8 0 0 1 0 1.6H14.5a.8.8 0 0 1 0-1.6Z"/></svg>',
+  off:svg(path('M6.2 2h11.6A4.2 4.2 0 0 1 22 6.2v11.6a4.2 4.2 0 0 1-4.2 4.2H6.2A4.2 4.2 0 0 1 2 17.8V6.2A4.2 4.2 0 0 1 6.2 2ZM5.3 7.6h4.4M7.5 5.4v4.4M15 6l3.1 3.1M18.1 6 15 9.1M5.3 16.7h4.4M14.5 15.2h4.4M14.5 18.3h4.4'))
+ });
 })();

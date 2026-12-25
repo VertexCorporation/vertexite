@@ -57,7 +57,14 @@ test('HTTP profile routes return 200, alias redirects, real 404/503 and HEAD; no
 test('routing excludes console, checkout, legal pages and ordinary assets',()=>{
  const routes=JSON.parse(fs.readFileSync('_routes.json','utf8'));
  assert(!routes.include.includes('/*'));assert(routes.include.includes('/sitemap-profiles.xml'));
- assert(routes.include.every(p=>/profile|mustafa/.test(p)||/^\/(?:join-us|expanse|(?:\*\/)?research)(?:\.html|\/)?$/.test(p)));
+ const allowed = new Set(['/', '/sitemap-profiles.xml']);
+ for(const prefix of ['tr/ikonlar','en/icons','ikonlar','icons','join-us','expanse',
+   'research','*/research','*/mustafa','*/mustafa-caki']){
+   for(const suffix of ['', '/', '.html']) allowed.add('/'+prefix+suffix);
+ }
+ for(const route of ['/*/profile','/*/profile.html','/*/team/mustafa-caki',
+   '/*/team/mustafa-caki/','/team/mustafa-caki','/team/mustafa-caki/']) allowed.add(route);
+ assert.deepEqual([...routes.include].sort(), [...allowed].sort());
  assert(fs.readFileSync('robots.txt','utf8').includes('Sitemap: https://vertexishere.com/sitemap-profiles.xml'));
 });
 test('a corrupt edge cache entry triggers a fresh directory request with time for a cold start',async t=>{
@@ -116,4 +123,23 @@ test('optimized public portraits are source-specific and new Console photos reta
  assert(html.includes('https://vertexishere.com'+map[sourceUrl]));
  const changed=renderProfile(template,{...card,imageUrl:'https://images.example.com/new-photo.png'},'tr');
  assert(changed.includes('https://images.example.com/new-photo.png'));
+});
+
+test('design root and gallery aliases preserve language and leave the main homepage alone',async()=>{
+ const {default:handler}=await worker;
+ const env={ASSETS:{fetch:req=>new Response(req.url)}};
+ const visit=url=>handler.fetch(new Request(url),env,{});
+ for(const [path,lang] of [['tr/ikonlar','tr'],['ikonlar','tr'],['en/icons','en'],['icons','en']]){
+   for(const suffix of ['', '/', '.html']){
+     const res=await visit('https://vertexishere.com/'+path+suffix);
+     assert.equal(res.status,302);
+     assert.equal(res.headers.get('location'),'https://design.vertexishere.com/?lang='+lang+'#icons');
+   }
+ }
+ for(const [url,target] of [
+   ['https://vertexishere.com/','https://vertexishere.com/'],
+   ['https://design.vertexishere.com/?lang=tr','https://design.vertexishere.com/design/?lang=tr'],
+ ]){
+   assert.equal(await (await visit(url)).text(),target);
+ }
 });

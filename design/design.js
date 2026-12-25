@@ -245,7 +245,8 @@ function network(fill){
  return symbol('<path fill="none" d="M7 17 11 7M13 7l4 10M8 19h8"/><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/>',fill)
 }
 function idea(fill){
- return symbol('<path d="M9 17Q9 15 7 14A7 7 0 1 1 17 14Q15 15 15 17Z"/><path d="M9.5 21h5"/>',fill)
+ if(!fill)return '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill-rule="evenodd"><path d="M9 17c0-2-3.2-3.1-3.2-6.6a6.2 6.2 0 1 1 12.4 0C18.2 13.9 15 15 15 17ZM9 17v1.1a3 3 0 0 0 3 3h0a3 3 0 0 0 3-3V17M10 20h4M12 1v1M3.8 3.6l1 1M19.2 4.6l1-1M1 10h1.6M21.4 10H23"/></svg>';
+ return symbol('<path d="M9 17c0-2-3.2-3.1-3.2-6.6a6.2 6.2 0 1 1 12.4 0C18.2 13.9 15 15 15 17ZM9 17v1.1a3 3 0 0 0 3 3h0a3 3 0 0 0 3-3V17M10 20h4M12 1v1M3.8 3.6l1 1M19.2 4.6l1-1M1 10h1.6M21.4 10H23"/>',true)
 }
 for(const [key,tr,en,paint] of [
  ['brain','Zekâ','Intelligence',brain],
@@ -255,7 +256,7 @@ for(const [key,tr,en,paint] of [
 const names=new Map(iconKeys.map((k,i)=>[k,ui.icons?.[i]]));
 const labelFor=i=>names.get(i.key)||(locale==='tr'?i.tr:i.en);
 const aliases={brain:'beyin yapay zeka ai artificial intelligence', 'neural-network':'ai yapay zeka neural ağ',reasoning:'ai yapay zeka ampul bulb lightbulb düşünme fikir logic düşünce'};
-const filename=i=>({lock_reset:'reset','neural-network':'network'}[i.key]||i.key);
+const filename=i=>({lock_reset:'reset','neural-network':'network','memory-update':'memoryupdate'}[i.key]||i.key);
 const styles=ui.styles,norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i');
 let outline=0,category=0;
 options('categories',ui.categories,i=>{category=i;render()});
