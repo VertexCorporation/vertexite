@@ -256,7 +256,7 @@ for(const [key,tr,en,paint] of [
 const names=new Map(iconKeys.map((k,i)=>[k,ui.icons?.[i]]));
 const labelFor=i=>names.get(i.key)||(locale==='tr'?i.tr:i.en);
 const aliases={brain:'beyin yapay zeka ai artificial intelligence', 'neural-network':'ai yapay zeka neural ağ',reasoning:'ai yapay zeka ampul bulb lightbulb düşünme fikir logic düşünce'};
-const filename=i=>({lock_reset:'reset','neural-network':'network'}[i.key]||i.key);
+const filename=i=>({lock_reset:'reset','neural-network':'network','memory-update':'memoryupdate'}[i.key]||i.key);
 const styles=ui.styles,norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i');
 let outline=0,category=0;
 options('categories',ui.categories,i=>{category=i;render()});
