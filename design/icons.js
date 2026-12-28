@@ -33,7 +33,7 @@
  add('layers','Katmanlar','Layers',9,'stack yığın','M12 2 22 7 12 12 2 7Z','','M2 12l10 5 10-5M2 17l10 5 10-5');
  add('agent','Ajan','Agent',9,'asistan robot bot assistant ai yapay zeka','M7 7h10q4 0 4 4v5q0 4-4 4H7q-4 0-4-4v-5q0-4 4-4Z','M9 12v3m6-3v3','M12 7V3m-1 0h2');
  add('focus','Odak','Focus',3,'hedef target','M12 8a4 4 0 1 1 0 8 4 4 0 1 1 0-8Z','','M3 8V6q0-3 3-3h2m8 0h2q3 0 3 3v2m0 8v2q0 3-3 3h-2m-8 0H6q-3 0-3-3v-2');
- add('tune','Ayarlama','Adjust',5,'filtre sliders ayarlar filter controls','M8 4a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM16 14a3 3 0 1 1 0 6 3 3 0 1 1 0-6Z','','M2 7h3m6 0h11M2 17h11m6 0h3');
+ icons.push({"key": "tune", "tr": "Ayarlama", "en": "Adjust", "group": 5, "aliases": "filtre sliders ayarlar filter controls", "on": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 7H5.5M10.5 7H21.5M2.5 17H13.5M18.5 17H21.5\"/><g fill=\"#000\"><circle cx=\"8\" cy=\"7\" r=\"2.5\"/><circle cx=\"16\" cy=\"17\" r=\"2.5\"/></g></svg>", "off": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 7H5.5M10.5 7H21.5M2.5 17H13.5M18.5 17H21.5\"/><g fill=\"none\"><circle cx=\"8\" cy=\"7\" r=\"2.5\"/><circle cx=\"16\" cy=\"17\" r=\"2.5\"/></g></svg>"});
  add('sort','Sırala','Sort',4,'order sıralama','M3 5h11v1H3ZM3 11h8v1H3ZM3 17h5v1H3Z','','M18 5v15m-4-4 4 4 4-4');
  add('help','Yardım','Help',5,'destek soru support question',disc,'M9 9a3 3 0 1 1 4.5 2.6Q12 12.4 12 14m0 3v.2');
  add('info','Bilgi','Info',5,'about hakkında information',disc,'M12 11v6m0-10v.2');
