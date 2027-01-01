@@ -9,6 +9,9 @@
   const on=svg(mask+'<g fill="#000" stroke-width="1"'+(lines?' mask="url(#cut)"':'')+'>'+body+'</g>'+extra);
   icons.push({key,tr,en,group,aliases,on,off:svg(body+lines+extra)});
  }
+ Object.assign(icons.find(i=>i.key==='make'),{off:svg(path('M8 20H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4v1M3 15l5-5 3 3M15 9a1.25 1.25 0 1 1 0-2.5A1.25 1.25 0 0 1 15 9ZM11.5 21l.5-3.5 6-6a2.12 2.12 0 0 1 3 3l-6 6Z')),on:svg(path('M8 20H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4v1M3 15l5-5 3 3M15 9a1.25 1.25 0 1 1 0-2.5A1.25 1.25 0 0 1 15 9ZM11.5 21l.5-3.5 6-6a2.12 2.12 0 0 1 3 3l-6 6Z')).replace('stroke-width="1.7"','stroke-width="2.35"')});
+ Object.assign(icons.find(i=>i.key==='video'),{off:svg(path('M11 20H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4v3M3 8h17M8 8l2-5m4 5 2-5M15 18h7m-3.5-3.5v7')),on:svg(path('M11 20H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4v3M3 8h17M8 8l2-5m4 5 2-5M15 18h7m-3.5-3.5v7')).replace('stroke-width="1.7"','stroke-width="2.35"')});
+ Object.assign(icons.find(i=>i.key==='music'),{off:svg(path('M9 16V5l11-2v7M9 10l11-2M9 16a3.25 3.25 0 1 1-6.5 0A3.25 3.25 0 0 1 9 16ZM15 18h7m-3.5-3.5v7')),on:svg(path('M9 16V5l11-2v7M9 10l11-2M9 16a3.25 3.25 0 1 1-6.5 0A3.25 3.25 0 0 1 9 16ZM15 18h7m-3.5-3.5v7')).replace('stroke-width="1.7"','stroke-width="2.35"')});
  icons.find(i=>i.key==='storage').off=svg('<ellipse cx="12" cy="6" rx="9" ry="3.6"/>'+path('M3 6v12a9 3.6 0 0 0 18 0V6M3 12a9 3.6 0 0 0 18 0'));
 
  const panel='M7 4h10q4 0 4 4v8q0 4-4 4H7q-4 0-4-4V8q0-4 4-4Z';
